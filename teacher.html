@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="المعلمة/ عليّه الشمراني">
+<title>لوحة المعلمة – رياضياتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging classroom voice for six-year-old girls and their teacher; short sentences, big targets.
+   IDEA: the page behaves like the first-grade math workbook — sky-blue lesson bands, red chapter circles, «فكرة الدرس» boxes.
+   PICTURE: towers of counting cubes ١–٥ standing on a line; in lessons the live question itself is the picture.
+   COLOUR and TYPE: sky blue #1590d8 dominant, sunshine #ffc21a support, workbook red #e8343a accent; Baloo Bhaijaan 2 for numerals and titles, Tajawal for text.
+   LAYOUT: full-width bands; one calm column for questions; chapter cards in a wrapping grid; stacks under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1724);--ink:light-dark(#1b2433,#eef3fa);--mute:light-dark(#566275,#a3b3c8);--card:light-dark(#f3f8fd,#17233a);--line:light-dark(#d9e5f2,#2b3b57);--sky:#1590d8;--skyd:light-dark(#0f6fae,#7cc4f2);--sky2:light-dark(#e4f3fd,#132f4c);--sun:#ffc21a;--red:#e8343a;--ok:#1f9d55;--okb:light-dark(#e3f6ea,#123a26);--mid:#e98a0c;--midb:light-dark(#fff2dc,#3b2c10);--bad:#e0303a;--badb:light-dark(#fde6e7,#401a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.on,.big,.num,.fn{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}h3{font-size:21px}
+a{color:var(--skyd)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(24px,4vw,56px) 0}
+.top{background:var(--sky);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.top .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;min-height:64px;padding-block:8px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:800 24px "Baloo Bhaijaan 2",sans-serif}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700}
+.nav a.on2,.nav a:hover{background:rgba(255,255,255,.2)}
+.cs{font:700 13px Tajawal;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 10px;white-space:nowrap}.cs.on{background:#fff;color:#1f9d55}
+.me{background:#fff;color:#0f5f97;border:0;border-radius:999px;padding:8px 14px;font:700 16px Tajawal,sans-serif;cursor:pointer;min-height:44px}
+.hero{background:var(--sky);color:#fff;padding:clamp(20px,4vw,48px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p{font-size:20px;max-width:34em;margin:0 0 20px;color:#eaf6ff}
+.hero svg{width:100%;height:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 24px;border-radius:16px;border:0;background:var(--red);color:#fff;font:800 19px Tajawal,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.alt{background:#fff;color:#0f5f97}.btn.sky{background:var(--sky)}.btn.ghost{background:var(--card);color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}
+.steps b{display:block;font-size:19px}.steps span{color:var(--mute);font-size:16px}
+.steps i{font:normal 800 30px "Baloo Bhaijaan 2",sans-serif;color:var(--sky);display:block;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.chc{display:flex;flex-direction:column;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;text-decoration:none;color:inherit;transition:transform .15s}
+.chc:hover{transform:translateY(-3px)}
+.chh{display:flex;align-items:center;gap:12px}
+.num{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;background:var(--c,var(--red));box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.12)}
+.chc h3{margin:0}.sub{color:var(--mute);font-size:15px}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--sky));border-radius:9px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--bg);border:1.5px solid var(--line);white-space:nowrap}
+.pill.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.pill.mid{background:var(--midb);border-color:var(--mid);color:var(--mid)}.pill.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.chban{background:var(--c);color:#fff;padding:26px 0}
+.chban .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.chban .num{background:#fff;color:var(--c);width:72px;height:72px;font-size:38px}
+.chban h1{margin:0;font-size:clamp(30px,4.5vw,44px)}.chban p{margin:0;opacity:.9}
+.crumb{font-size:15px;margin-bottom:4px}.crumb a{color:#fff}
+.cols3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.panel h3{display:flex;align-items:center;gap:8px}
+.tag{font:800 14px Tajawal;background:var(--sky);color:#fff;border-radius:999px;padding:2px 10px}
+.score{font:800 46px/1 "Baloo Bhaijaan 2",sans-serif;margin:6px 0}
+.lis{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lis a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg);border:2px solid var(--line);text-decoration:none;color:inherit;min-height:56px}
+.lis a:hover{border-color:var(--sky)}
+.ln{flex:none;font:800 16px "Baloo Bhaijaan 2";background:var(--sky2);color:var(--skyd);border-radius:10px;padding:2px 8px}
+.lis .t{flex:1}.lis .pg{color:var(--mute);font-size:14px;white-space:nowrap}
+.stars{display:inline-flex;gap:1px;flex:none}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.idea{border-color:#f5b400;background:light-dark(#fff8e0,#2c2610)}
+.idea h3{color:light-dark(#9a6b00,#ffd35a)}
+.voc{display:flex;gap:8px;flex-wrap:wrap}.voc span{background:var(--sun);color:#3b2a00;font-weight:800;border-radius:12px;padding:4px 12px}
+ol.st{margin:0;padding-inline-start:1.5em;list-style-type:arabic-indic}ol.st li{margin:4px 0}
+.tip{background:var(--sky2);border-color:var(--sky)}
+.qwrap{max-width:820px;margin:0 auto}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.c{background:var(--sky);transform:scale(1.25)}.dots i.d{background:var(--skyd)}.dots i.g{background:var(--ok)}.dots i.r{background:var(--bad)}
+.qn{text-align:center;color:var(--mute);margin:0 0 8px;font-size:16px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:clamp(14px,3vw,26px)}
+.qhead{display:flex;gap:12px;align-items:flex-start}
+.qt{font-size:clamp(21px,2.6vw,25px);font-weight:800;margin:4px 0 12px;flex:1}
+.spk{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--sun);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.vis{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;background:var(--bg);border-radius:20px;padding:16px;margin-bottom:14px;border:2px dashed var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px}
+.opts.col{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:84px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px;border-radius:20px;border:3px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;transition:transform .1s}
+.opt:hover{border-color:var(--sky);transform:translateY(-2px)}
+.opt.sel{border-color:var(--sky);background:var(--sky2)}
+.opt[tabindex="-1"]{pointer-events:none}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--bad);background:var(--badb)}
+.on{font-size:48px;font-weight:800;line-height:1;color:var(--skyd)}
+.ot{font-weight:800;font-size:20px}
+.fb{margin-top:14px;border-radius:18px;padding:14px 16px}
+.fb.good{background:var(--okb);border:2px solid var(--ok)}.fb.bad{background:var(--midb);border:2px solid var(--mid)}
+.fb p{margin:4px 0 12px}
+.big{font-size:96px;font-weight:800;line-height:1;color:var(--red)}
+.grp{display:grid;grid-template-columns:repeat(var(--n),var(--z));gap:4px;justify-content:center}
+.grp.empty{width:84px;height:64px;border:3px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mute)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.plus{font:800 40px "Baloo Bhaijaan 2";color:var(--red)}
+.eq{display:flex;gap:10px;align-items:center;justify-content:center;font:800 34px "Baloo Bhaijaan 2",sans-serif;width:100%}
+.eq i{font-style:normal;color:var(--red)}
+.opt .eq{font-size:28px;width:auto}
+.fb .eq{display:inline-flex;font-size:24px;width:auto;vertical-align:middle}
+.tfs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tf{display:grid;grid-template-columns:repeat(5,34px);grid-auto-rows:34px;border:3px solid #333a;border-radius:6px;background:#fff}
+.tf i{border:1.5px solid #3335;display:grid;place-items:center}
+.tf i.f::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--red);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.boxes{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.box,.new{border:3px solid var(--line);border-radius:16px;padding:8px 10px;text-align:center;background:var(--card)}
+.box b,.new b{display:block;font-size:15px}.new{border-color:var(--sun);border-style:dashed}
+.queue{display:flex;align-items:center;gap:clamp(3px,1.5vw,10px);flex-wrap:nowrap;justify-content:center}.queue svg{width:clamp(30px,10vw,48px);height:auto}
+.flag{font-weight:800;font-size:15px;background:var(--ok);color:#fff;border-radius:10px;padding:6px 10px;position:relative}
+.flag::after{content:"←";margin-inline-start:6px}
+.track{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cell{min-width:64px;height:64px;padding:0 8px;border-radius:14px;border:3px solid var(--sky);display:grid;place-items:center;font:800 34px "Baloo Bhaijaan 2";background:#fff;color:#1b2433}
+.cell.q{border-style:dashed;border-color:var(--red);color:var(--red)}
+.prow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.vrow{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.vert{display:grid;grid-template-columns:44px 56px;gap:2px 6px;font:800 40px/1.15 "Baloo Bhaijaan 2";text-align:center}
+.vert i{font-style:normal;color:var(--red)}.vert hr{grid-column:1/-1;width:100%;border:0;border-top:4px solid currentColor;margin:4px 0}
+.duo{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}.duo>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:var(--card)}
+.duo .on{font-size:36px}
+.pad{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pad canvas{width:260px;height:260px;border-radius:22px;background:#fff;border:3px solid var(--line);touch-action:none;cursor:crosshair}
+.padbar{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-width:52px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 24px "Baloo Bhaijaan 2",sans-serif;cursor:pointer}
+.chip.on3{border-color:var(--sky);background:var(--sky2)}
+.chip.txt{font:700 17px Tajawal}
+.result{text-align:center}
+.ring{width:170px;height:170px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:132px;height:132px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 44px "Baloo Bhaijaan 2"}
+.fbl{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:start}
+.fbl li{border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--bg)}
+.fbl li.ok{border-color:var(--ok)}.fbl li.mid{border-color:var(--mid)}.fbl li.bad{border-color:var(--bad)}
+.fbl b{display:block}.fbl a{font-weight:700}
+.cmp{display:grid;gap:6px;margin:10px 0}
+.cmp div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:15px}
+.cmp .bar{height:18px}.cmp .pre i{background:#9bd0f3}.cmp .post i{background:var(--skyd)}
+.cmp span:last-child{text-align:end;font-weight:800;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.kpi b{display:block;font:800 36px/1.1 "Baloo Bhaijaan 2"}.kpi span{color:var(--mute);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:10px 8px;border-bottom:1.5px solid var(--line);text-align:start;white-space:nowrap}
+th{font-size:14px;color:var(--mute)}
+td.c{text-align:center}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--mute)}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:4px}
+textarea,input,select{font:500 16px Tajawal,sans-serif;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
+input,select{min-height:48px}
+label{font-weight:700;display:block;margin:8px 0 4px}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.stb{min-height:64px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:800 20px Tajawal;cursor:pointer}
+.stb:hover{border-color:var(--sky)}.stb small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.note{font-size:15px;color:var(--mute)}
+.empty-s{text-align:center;padding:30px;color:var(--mute)}
+footer{background:var(--sky);color:#e9f6ff;padding:26px 0;font-size:15px;margin-top:40px}
+footer b{color:#fff}.rights{font-size:17px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.35)}.byline{display:inline-block;margin:-10px 0 18px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px}
+.flash{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1b2433;color:#fff;padding:10px 18px;border-radius:12px;z-index:9}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero .wrap,.lgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:80px}.on{font-size:40px}}
+@media(max-width:600px){.top{position:static}.flag{font-size:13px;padding:4px 6px}body{font-size:17px}.nav a{padding:6px 10px;font-size:15px}.hero svg{max-height:220px}.pad canvas{width:220px;height:220px}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease-out}
+
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.filters>div{min-width:180px}
+.att{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}.att li{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px}
+.big2{font:800 18px Tajawal}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<span class="logo">رياضياتي – لوحة المعلمة</span>
+<nav class="nav"><a href="./">موقع الطالبات</a></nav>
+<button class="me" id="lock" hidden>قفل اللوحة</button>
+</div></header>
+<main id="app"><section class="band"><div class="wrap"><p class="empty-s">جارٍ التحميل…</p></div></section></main>
+<footer><div class="wrap"><p class="rights">© ١٤٤٨هـ – ٢٠٢٦م · جميع حقوق الموقع محفوظة لـ <b>المعلمة/ عليّه الشمراني</b>.</p><p>هذه الصفحة خاصة بالمعلمة. البيانات تُقرأ من جدول Google الخاص بها، ولا تظهر إلا بعد التحقق من الرقم السري عند Google.</p></div></footer>
+<script>
+(()=>{
+'use strict';
+const API='https://script.google.com/macros/s/AKfycby20rr7JTjozR0_RU06ZP6vZ0KXwF9YGBIWp3VQ0XpTQ88EgGah0fKj4AP7BiQ6vYy75A/exec';
+const $=s=>document.querySelector(s),app=$('#app');
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CH=['المقارنة والتصنيف','الأعداد حتى ٥','الموقع والنمط','الأعداد حتى ١٠','الأعداد حتى ٢٠','الجمع'];
+const lvl=p=>p>=80?['ok','متقنة']:p>=50?['mid','قريبة من الإتقان']:['bad','تحتاج دعمًا'];
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+function flash(t){const d=document.createElement('div');d.className='flash';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+let PIN='',DATA=null,cls='',openSt='';
+const ERR={format:'الرقم السري من ٦ إلى ١٠ أرقام.',wrong:'الرقم السري غير صحيح.',locked:'محاولات خاطئة كثيرة. اللوحة مقفلة ١٠ دقائق.',exists:'الرقم السري مُنشأ مسبقًا. أدخليه لفتح اللوحة.',nopin:'لم يُنشأ رقم سري بعد.'};
+
+function gate(hasPin,msg){
+  app.innerHTML=`<section class="band"><div class="wrap" style="max-width:520px"><div class="panel" style="text-align:center">
+  <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="#1590d8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#1590d8" stroke-width="2.4" fill="none"/><circle cx="12" cy="15.5" r="1.8" fill="#fff"/></svg>
+  <h1 style="font-size:34px">لوحة المعلمة</h1>
+  <p>${hasPin?'أدخلي الرقم السري لعرض نتائج الطالبات.':'أول مرة: أنشئي رقمًا سريًّا من ٦ إلى ١٠ أرقام. يُحفظ عند Google ولا يمكن تغييره من الموقع بعد ذلك.'}</p>
+  <form id="pf"><label for="p1">الرقم السري</label><input id="p1" type="password" inputmode="numeric" autocomplete="current-password" maxlength="10" dir="ltr" required>
+  ${hasPin?'':'<label for="p2">أعيدي كتابة الرقم السري</label><input id="p2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="10" dir="ltr" required>'}
+  <p id="pe" class="note" style="color:var(--bad);min-height:1.6em">${msg?esc(msg):''}</p><button class="btn" type="submit" id="pb">${hasPin?'فتح اللوحة':'حفظ الرقم وفتح اللوحة'}</button></form></div></div></section>`;
+  $('#p1').focus();
+  $('#pf').onsubmit=async e=>{e.preventDefault();const v=$('#p1').value.trim(),pe=$('#pe'),pb=$('#pb');
+    if(!/^\d{6,10}$/.test(v)){pe.textContent=ERR.format;return}
+    if(!hasPin&&v!==$('#p2').value.trim()){pe.textContent='الرقمان غير متطابقين.';return}
+    pb.disabled=true;pe.textContent='';
+    try{
+      if(!hasPin){const r=await call({kind:'setpin',pin:v});if(!r.ok){pb.disabled=false;if(r.err==='exists'){gate(true,ERR.exists)}else pe.textContent=ERR[r.err]||'حدث خطأ.';return}flash('تم حفظ الرقم السري')}
+      const r=await call({kind:'read',pin:v});pb.disabled=false;
+      if(!r.ok){$('#p1').value='';pe.textContent=ERR[r.err]||'حدث خطأ.';return}
+      PIN=v;DATA=parse(r);$('#lock').hidden=false;dash();
+    }catch(err){pb.disabled=false;pe.textContent='تعذّر الاتصال بجدول Google. تأكدي من الإنترنت ثم حاولي.'}};
+}
+
+function parseSkills(s){const out=[];String(s||'').split(' | ').forEach(x=>{const m=x.trim().match(/^(\d-\d)\s+(.*):\s*(\d+)\/(\d+)$/);if(m)out.push({sk:m[1],t:m[2],c:+m[3],n:+m[4]})});return out}
+function parse(r){
+  const tests=(r.tests||[]).map((x,i)=>({i,id:x[0],date:x[1],name:x[2],cls:x[3],ch:+x[4],chT:x[5],ty:x[6],score:+x[7],ok:+x[8],tot:+x[9],weak:x[11],sk:parseSkills(x[12])})).filter(t=>t.ch>=1&&t.ch<=6&&t.name);
+  const practice=(r.practice||[]).map((x,i)=>({i,date:x[1],name:x[2],cls:x[3],sk:x[4],t:x[5],ok:+x[6],tot:+x[7],stars:+x[8]})).filter(p=>p.name);
+  return{tests,practice}}
+const key=o=>o.name+'|'+o.cls;
+function view(){const T=DATA.tests.filter(t=>!cls||t.cls===cls),P=DATA.practice.filter(p=>!cls||p.cls===cls);
+  const st={};T.forEach(t=>{const k=key(t);(st[k]=st[k]||{name:t.name,cls:t.cls,last:{},all:[]});st[k].all.push(t);st[k].last[t.ch+t.ty]=t});
+  P.forEach(p=>{const k=key(p);(st[k]=st[k]||{name:p.name,cls:p.cls,last:{},all:[]});st[k].stars=(st[k].stars||0)+p.stars;st[k].prac=(st[k].prac||0)+1});
+  return{T,P,st}}
+const latest=(s,ch,ty)=>s.last[ch+ty];
+
+function cmpBars(pre,post){return `<div class="cmp"><div class="pre"><span>القبلي</span><div class="bar"><i style="width:${pre||0}%"></i></div><span>${pre==null?'—':ar(pre)+'٪'}</span></div><div class="post"><span>البعدي</span><div class="bar"><i style="width:${post||0}%"></i></div><span>${post==null?'—':ar(post)+'٪'}</span></div></div>`}
+const pill=p=>p==null?'<span class="pill">—</span>':`<span class="pill ${lvl(p)[0]}">${ar(p)}</span>`;
+
+function dash(){const {T,P,st}=view(),S=Object.values(st).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  const classes=[...new Set([...DATA.tests,...DATA.practice].map(x=>x.cls).filter(Boolean))].sort();
+  const per=CH.map((t,i)=>{const pre=[],post=[],gain=[];S.forEach(s=>{const a=latest(s,i+1,'قبلي'),b=latest(s,i+1,'بعدي');if(a)pre.push(a.score);if(b)post.push(b.score);if(a&&b)gain.push(b.score-a.score)});return{pre:avg(pre),post:avg(post),gain:avg(gain),np:pre.length,nq:post.length}});
+  const allPre=[],allPost=[],allGain=[];S.forEach(s=>CH.forEach((t,i)=>{const a=latest(s,i+1,'قبلي'),b=latest(s,i+1,'بعدي');if(a)allPre.push(a.score);if(b)allPost.push(b.score);if(a&&b)allGain.push(b.score-a.score)}));
+  const sk={};S.forEach(s=>CH.forEach((t,i)=>{const A=latest(s,i+1,'بعدي')||latest(s,i+1,'قبلي');if(!A)return;A.sk.forEach(x=>{(sk[x.sk]=sk[x.sk]||{t:x.t,v:[]}).v.push(Math.round(100*x.c/x.n))})}));
+  const weak=Object.entries(sk).map(([k,o])=>({k,t:o.t,a:avg(o.v),low:o.v.filter(x=>x<50).length,n:o.v.length})).sort((a,b)=>a.a-b.a).slice(0,8);
+  app.innerHTML=`<section class="band"><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h1 style="margin:0">لوحة المعلمة</h1><button class="btn ghost" id="rf" style="margin-inline-start:auto">تحديث النتائج</button></div>
+  <p class="sub">نتائج كل الطالبات من جدول Google، من جميع الأجهزة. تُحسب الدرجة من آخر اختبار لكل طالبة.</p>
+  <div class="filters"><div><label for="fc">الشعبة</label><select id="fc"><option value="">كل الشعب</option>${classes.map(c=>`<option ${c===cls?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div></div>
+  <div class="kpis" style="margin-top:16px"><div class="kpi"><b>${ar(S.length)}</b><span>طالبة لها نتائج</span></div><div class="kpi"><b>${allPre.length?ar(avg(allPre))+'٪':'—'}</b><span>متوسط القبلي</span></div><div class="kpi"><b>${allPost.length?ar(avg(allPost))+'٪':'—'}</b><span>متوسط البعدي</span></div><div class="kpi"><b>${allGain.length?(avg(allGain)>0?'+':'')+ar(avg(allGain)):'—'}</b><span>متوسط التحسّن (درجة من ١٠٠)</span></div></div>
+  <div class="lgrid" style="margin-top:18px"><div class="panel"><h3>متوسط الصف لكل فصل</h3><div class="legend"><span><i style="background:#9bd0f3"></i>القبلي</span><span><i style="background:var(--skyd)"></i>البعدي</span></div>${CH.map((c,i)=>`<p style="margin:14px 0 0;font-weight:800">${ar(i+1)}. ${c} <span class="note">(${ar(per[i].np)} قبلي، ${ar(per[i].nq)} بعدي)</span></p>${cmpBars(per[i].pre,per[i].post)}`).join('')}</div>
+  <div class="panel"><h3>مهارات تحتاج إلى إعادة شرح</h3>${weak.length?`<ul class="fbl">${weak.map(w=>{const [c,t]=lvl(w.a);return `<li class="${c}"><b>${esc(w.k.replace(/\d/g,d=>ar(d)))} ${esc(w.t)} <span class="pill ${c}">${ar(w.a)}٪</span></b>${ar(w.low)} من ${ar(w.n)} طالبات أقل من ٥٠٪. ${c==='ok'?'المهارة متقنة لدى أغلب الصف.':'مقترح: إعادة شرح الدرس بالمحسوسات، ثم تدريب جماعي.'}</li>`}).join('')}</ul>`:'<p class="empty-s">ستظهر هنا المهارات بعد أن تؤدي الطالبات الاختبارات.</p>'}</div></div>
+  <div class="panel" style="margin-top:18px"><h3>نتائج الطالبات (القبلي ← البعدي)</h3>${S.length?`<div class="scroll"><table><thead><tr><th>الطالبة</th><th>الشعبة</th>${CH.map((c,i)=>`<th class="c">ف${ar(i+1)}</th>`).join('')}<th class="c">التدريب</th><th></th></tr></thead><tbody>${S.map((s,j)=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cls||'—')}</td>${CH.map((c,i)=>{const a=latest(s,i+1,'قبلي'),b=latest(s,i+1,'بعدي');return a||b?`<td class="c">${pill(a&&a.score)} ← ${pill(b&&b.score)}</td>`:'<td class="c">—</td>'}).join('')}<td class="c">${s.prac?ar(s.prac)+' تدريب، '+ar(s.stars)+' نجمة':'—'}</td><td><button class="btn ghost" style="min-height:40px;padding:4px 12px;font-size:15px" data-s="${j}">التفاصيل</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty-s">لا توجد نتائج بعد. ستظهر هنا عندما تبدأ الطالبات الاختبارات.</p>'}<div id="det"></div></div>
+  </div></section>`;
+  $('#fc').onchange=e=>{cls=e.target.value;openSt='';dash()};
+  $('#rf').onclick=refresh;
+  const show=(j,scroll)=>{const s=S[j];if(!s)return;openSt=key(s);
+    $('#det').innerHTML=`<h2 style="margin-top:24px">تقرير ${esc(s.name)}${s.cls?' – '+esc(s.cls):''}</h2><div class="lgrid">${CH.map((c,i)=>{const a=latest(s,i+1,'قبلي'),b=latest(s,i+1,'بعدي');if(!a&&!b)return '';const A=b||a;
+      return `<div class="panel"><h3>${ar(i+1)}. ${c}</h3>${cmpBars(a&&a.score,b&&b.score)}<p class="note">المهارات حسب آخر اختبار ${b?'بعدي':'قبلي'}:</p><ul class="fbl">${A.sk.map(x=>{const p=Math.round(100*x.c/x.n),[cc,t]=lvl(p);return `<li class="${cc}"><b>${esc(x.t)} <span class="pill ${cc}">${t}</span></b></li>`}).join('')}</ul></div>`}).join('')||'<p class="empty-s">لا توجد اختبارات لهذه الطالبة بعد.</p>'}</div>
+      <p class="note">عدد الاختبارات المؤدّاة: ${ar(s.all.length)}${s.prac?`، التدريبات: ${ar(s.prac)}، النجوم: ${ar(s.stars)}`:''}</p>`;
+    if(scroll)$('#det').scrollIntoView({behavior:'smooth'})};
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show(+b.dataset.s,1));
+  if(openSt){const j=S.findIndex(s=>key(s)===openSt);if(j>=0)show(j)}
+}
+async function refresh(){const b=$('#rf');if(b){b.disabled=true;b.textContent='جارٍ التحديث…'}
+  try{const r=await call({kind:'read',pin:PIN});if(!r.ok){lockNow(ERR[r.err]);return}DATA=parse(r);dash();flash('تم تحديث النتائج')}catch(e){flash('تعذّر الاتصال بجدول Google');if(b){b.disabled=false;b.textContent='تحديث النتائج'}}}
+function lockNow(msg){PIN='';DATA=null;$('#lock').hidden=true;start(msg)}
+$('#lock').onclick=()=>lockNow();
+async function start(msg){try{const r=await call({kind:'status'});gate(!!r.hasPin,msg)}catch(e){app.innerHTML='<section class="band"><div class="wrap"><p class="empty-s">تعذّر الاتصال بجدول Google. تأكدي من الإنترنت ثم حدّثي الصفحة.</p></div></section>'}}
+start();
+})();
+</script>
+</body>
+</html>

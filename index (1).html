@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="المعلمة/ عليّه الشمراني">
+<meta name="copyright" content="© ١٤٤٨هـ – ٢٠٢٦م المعلمة/ عليّه الشمراني">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رياضياتي – الصف الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging classroom voice for six-year-old girls and their teacher; short sentences, big targets.
+   IDEA: the page behaves like the first-grade math workbook — sky-blue lesson bands, red chapter circles, «فكرة الدرس» boxes.
+   PICTURE: towers of counting cubes ١–٥ standing on a line; in lessons the live question itself is the picture.
+   COLOUR and TYPE: sky blue #1590d8 dominant, sunshine #ffc21a support, workbook red #e8343a accent; Baloo Bhaijaan 2 for numerals and titles, Tajawal for text.
+   LAYOUT: full-width bands; one calm column for questions; chapter cards in a wrapping grid; stacks under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1724);--ink:light-dark(#1b2433,#eef3fa);--mute:light-dark(#566275,#a3b3c8);--card:light-dark(#f3f8fd,#17233a);--line:light-dark(#d9e5f2,#2b3b57);--sky:#1590d8;--skyd:light-dark(#0f6fae,#7cc4f2);--sky2:light-dark(#e4f3fd,#132f4c);--sun:#ffc21a;--red:#e8343a;--ok:#1f9d55;--okb:light-dark(#e3f6ea,#123a26);--mid:#e98a0c;--midb:light-dark(#fff2dc,#3b2c10);--bad:#e0303a;--badb:light-dark(#fde6e7,#401a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.on,.big,.num,.fn{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}h3{font-size:21px}
+a{color:var(--skyd)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(24px,4vw,56px) 0}
+.top{background:var(--sky);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.top .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;min-height:64px;padding-block:8px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:800 24px "Baloo Bhaijaan 2",sans-serif}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700}
+.nav a.on2,.nav a:hover{background:rgba(255,255,255,.2)}
+.cs{font:700 13px Tajawal;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 10px;white-space:nowrap}.cs.on{background:#fff;color:#1f9d55}
+.me{background:#fff;color:#0f5f97;border:0;border-radius:999px;padding:8px 14px;font:700 16px Tajawal,sans-serif;cursor:pointer;min-height:44px}
+.hero{background:var(--sky);color:#fff;padding:clamp(20px,4vw,48px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p{font-size:20px;max-width:34em;margin:0 0 20px;color:#eaf6ff}
+.hero svg{width:100%;height:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 24px;border-radius:16px;border:0;background:var(--red);color:#fff;font:800 19px Tajawal,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.alt{background:#fff;color:#0f5f97}.btn.sky{background:var(--sky)}.btn.ghost{background:var(--card);color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}
+.steps b{display:block;font-size:19px}.steps span{color:var(--mute);font-size:16px}
+.steps i{font:normal 800 30px "Baloo Bhaijaan 2",sans-serif;color:var(--sky);display:block;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.chc{display:flex;flex-direction:column;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;text-decoration:none;color:inherit;transition:transform .15s}
+.chc:hover{transform:translateY(-3px)}
+.chh{display:flex;align-items:center;gap:12px}
+.num{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;background:var(--c,var(--red));box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.12)}
+.chc h3{margin:0}.sub{color:var(--mute);font-size:15px}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--sky));border-radius:9px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--bg);border:1.5px solid var(--line);white-space:nowrap}
+.pill.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.pill.mid{background:var(--midb);border-color:var(--mid);color:var(--mid)}.pill.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.chban{background:var(--c);color:#fff;padding:26px 0}
+.chban .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.chban .num{background:#fff;color:var(--c);width:72px;height:72px;font-size:38px}
+.chban h1{margin:0;font-size:clamp(30px,4.5vw,44px)}.chban p{margin:0;opacity:.9}
+.crumb{font-size:15px;margin-bottom:4px}.crumb a{color:#fff}
+.cols3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.panel h3{display:flex;align-items:center;gap:8px}
+.tag{font:800 14px Tajawal;background:var(--sky);color:#fff;border-radius:999px;padding:2px 10px}
+.score{font:800 46px/1 "Baloo Bhaijaan 2",sans-serif;margin:6px 0}
+.lis{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lis a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg);border:2px solid var(--line);text-decoration:none;color:inherit;min-height:56px}
+.lis a:hover{border-color:var(--sky)}
+.ln{flex:none;font:800 16px "Baloo Bhaijaan 2";background:var(--sky2);color:var(--skyd);border-radius:10px;padding:2px 8px}
+.lis .t{flex:1}.lis .pg{color:var(--mute);font-size:14px;white-space:nowrap}
+.stars{display:inline-flex;gap:1px;flex:none}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.idea{border-color:#f5b400;background:light-dark(#fff8e0,#2c2610)}
+.idea h3{color:light-dark(#9a6b00,#ffd35a)}
+.voc{display:flex;gap:8px;flex-wrap:wrap}.voc span{background:var(--sun);color:#3b2a00;font-weight:800;border-radius:12px;padding:4px 12px}
+ol.st{margin:0;padding-inline-start:1.5em;list-style-type:arabic-indic}ol.st li{margin:4px 0}
+.tip{background:var(--sky2);border-color:var(--sky)}
+.qwrap{max-width:820px;margin:0 auto}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.c{background:var(--sky);transform:scale(1.25)}.dots i.d{background:var(--skyd)}.dots i.g{background:var(--ok)}.dots i.r{background:var(--bad)}
+.qn{text-align:center;color:var(--mute);margin:0 0 8px;font-size:16px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:clamp(14px,3vw,26px)}
+.qhead{display:flex;gap:12px;align-items:flex-start}
+.qt{font-size:clamp(21px,2.6vw,25px);font-weight:800;margin:4px 0 12px;flex:1}
+.spk{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--sun);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.vis{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;background:var(--bg);border-radius:20px;padding:16px;margin-bottom:14px;border:2px dashed var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px}
+.opts.col{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:84px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px;border-radius:20px;border:3px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;transition:transform .1s}
+.opt:hover{border-color:var(--sky);transform:translateY(-2px)}
+.opt.sel{border-color:var(--sky);background:var(--sky2)}
+.opt[tabindex="-1"]{pointer-events:none}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--bad);background:var(--badb)}
+.on{font-size:48px;font-weight:800;line-height:1;color:var(--skyd)}
+.ot{font-weight:800;font-size:20px}
+.fb{margin-top:14px;border-radius:18px;padding:14px 16px}
+.fb.good{background:var(--okb);border:2px solid var(--ok)}.fb.bad{background:var(--midb);border:2px solid var(--mid)}
+.fb p{margin:4px 0 12px}
+.big{font-size:96px;font-weight:800;line-height:1;color:var(--red)}
+.grp{display:grid;grid-template-columns:repeat(var(--n),var(--z));gap:4px;justify-content:center}
+.grp.empty{width:84px;height:64px;border:3px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mute)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.plus{font:800 40px "Baloo Bhaijaan 2";color:var(--red)}
+.eq{display:flex;gap:10px;align-items:center;justify-content:center;font:800 34px "Baloo Bhaijaan 2",sans-serif;width:100%}
+.eq i{font-style:normal;color:var(--red)}
+.opt .eq{font-size:28px;width:auto}
+.fb .eq{display:inline-flex;font-size:24px;width:auto;vertical-align:middle}
+.tfs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tf{display:grid;grid-template-columns:repeat(5,34px);grid-auto-rows:34px;border:3px solid #333a;border-radius:6px;background:#fff}
+.tf i{border:1.5px solid #3335;display:grid;place-items:center}
+.tf i.f::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--red);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.boxes{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.box,.new{border:3px solid var(--line);border-radius:16px;padding:8px 10px;text-align:center;background:var(--card)}
+.box b,.new b{display:block;font-size:15px}.new{border-color:var(--sun);border-style:dashed}
+.queue{display:flex;align-items:center;gap:clamp(3px,1.5vw,10px);flex-wrap:nowrap;justify-content:center}.queue svg{width:clamp(30px,10vw,48px);height:auto}
+.flag{font-weight:800;font-size:15px;background:var(--ok);color:#fff;border-radius:10px;padding:6px 10px;position:relative}
+.flag::after{content:"←";margin-inline-start:6px}
+.track{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cell{min-width:64px;height:64px;padding:0 8px;border-radius:14px;border:3px solid var(--sky);display:grid;place-items:center;font:800 34px "Baloo Bhaijaan 2";background:#fff;color:#1b2433}
+.cell.q{border-style:dashed;border-color:var(--red);color:var(--red)}
+.prow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.vrow{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.vert{display:grid;grid-template-columns:44px 56px;gap:2px 6px;font:800 40px/1.15 "Baloo Bhaijaan 2";text-align:center}
+.vert i{font-style:normal;color:var(--red)}.vert hr{grid-column:1/-1;width:100%;border:0;border-top:4px solid currentColor;margin:4px 0}
+.duo{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}.duo>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:var(--card)}
+.duo .on{font-size:36px}
+.pad{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pad canvas{width:260px;height:260px;border-radius:22px;background:#fff;border:3px solid var(--line);touch-action:none;cursor:crosshair}
+.padbar{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-width:52px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 24px "Baloo Bhaijaan 2",sans-serif;cursor:pointer}
+.chip.on3{border-color:var(--sky);background:var(--sky2)}
+.chip.txt{font:700 17px Tajawal}
+.result{text-align:center}
+.ring{width:170px;height:170px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:132px;height:132px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 44px "Baloo Bhaijaan 2"}
+.fbl{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:start}
+.fbl li{border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--bg)}
+.fbl li.ok{border-color:var(--ok)}.fbl li.mid{border-color:var(--mid)}.fbl li.bad{border-color:var(--bad)}
+.fbl b{display:block}.fbl a{font-weight:700}
+.cmp{display:grid;gap:6px;margin:10px 0}
+.cmp div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:15px}
+.cmp .bar{height:18px}.cmp .pre i{background:#9bd0f3}.cmp .post i{background:var(--skyd)}
+.cmp span:last-child{text-align:end;font-weight:800;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.kpi b{display:block;font:800 36px/1.1 "Baloo Bhaijaan 2"}.kpi span{color:var(--mute);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:10px 8px;border-bottom:1.5px solid var(--line);text-align:start;white-space:nowrap}
+th{font-size:14px;color:var(--mute)}
+td.c{text-align:center}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--mute)}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:4px}
+textarea,input,select{font:500 16px Tajawal,sans-serif;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
+input,select{min-height:48px}
+label{font-weight:700;display:block;margin:8px 0 4px}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.stb{min-height:64px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:800 20px Tajawal;cursor:pointer}
+.stb:hover{border-color:var(--sky)}.stb small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.note{font-size:15px;color:var(--mute)}
+.empty-s{text-align:center;padding:30px;color:var(--mute)}
+footer{background:var(--sky);color:#e9f6ff;padding:26px 0;font-size:15px;margin-top:40px}
+footer b{color:#fff}.rights{font-size:17px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.35)}.byline{display:inline-block;margin:-10px 0 18px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px}
+.flash{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1b2433;color:#fff;padding:10px 18px;border-radius:12px;z-index:9}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero .wrap,.lgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:80px}.on{font-size:40px}}
+@media(max-width:600px){.top{position:static}.flag{font-size:13px;padding:4px 6px}body{font-size:17px}.nav a{padding:6px 10px;font-size:15px}.hero svg{max-height:220px}.pad canvas{width:220px;height:220px}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease-out}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="22" height="22" rx="3" fill="#ffc21a"/><path d="M4 12l7-7h22l-7 7z" fill="#ffe08a"/><path d="M26 12l7-7v22l-7 7z" fill="#d99c00"/><text x="15" y="29" text-anchor="middle" font-size="15" font-weight="800" fill="#7a4b00">١</text></svg>رياضياتي</a>
+<span class="cs" id="cs" hidden></span><nav class="nav" id="nav"><a href="#home">الرئيسية</a><a href="#report">تقريري</a></nav>
+<button class="me" id="me" data-go="login">دخول الطالبة</button>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+<p class="rights">© ١٤٤٨هـ – ٢٠٢٦م · جميع حقوق الموقع محفوظة لـ <b>المعلمة/ عليّه الشمراني</b> — إعداد وتصميم الموقع والأنشطة والاختبارات.</p>
+<p><b>رياضياتي</b> — موقع تعليمي تفاعلي مبني على كتاب <b>الرياضيات للصف الأول الابتدائي – الجزء الأول</b> (طبعة ١٤٤٨هـ – ٢٠٢٦م). أرقام الصفحات تشير إلى صفحات الكتاب، وحقوق الكتاب لوزارة التعليم.</p>
+<p id="ftn" hidden>إذا رُبط الموقع بجدول Google Sheets تُرسل كل نتيجة إليه تلقائيًا. عندما تكون المعلمة مسجّلة الدخول بحسابها في Claude على الجهاز، تُحفظ النتائج في حسابها وتظهر في «لوحة المعلمة» من أي جهاز. وإلا فتُحفظ في متصفح هذا الجهاز فقط.</p>
+</div></footer>
+<script>
+(()=>{
+'use strict';
+/* ====== ضعي هنا رابط تطبيق الويب من Google Apps Script (ينتهي بـ /exec) ====== */
+const SHEET_URL='https://script.google.com/macros/s/AKfycby20rr7JTjozR0_RU06ZP6vZ0KXwF9YGBIWp3VQ0XpTQ88EgGah0fKj4AP7BiQ6vYy75A/exec';
+/* ============================================================================== */
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,' ');
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pk=(a,r)=>a[Math.floor(r()*a.length)];
+const sh=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const seq=n=>Array.from({length:n},(_,i)=>ar(i+1)).join('، ');
+const PRAISE=['أحسنتِ!','رائعة!','ممتاز يا بطلة!','إجابة صحيحة، أحسنتِ!','عمل جميل!'];
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس'];
+const NAMES=['سارة','نورة','ريم','لمى','جود','هيا','دانة','رهف'];
+
+/* ---------- shapes & pictures ---------- */
+const COL={r:['#e8343a','أحمر','حمراء'],b:['#1f7ae0','أزرق','زرقاء'],y:['#ffc21a','أصفر','صفراء'],g:['#2fae4f','أخضر','خضراء'],o:['#f7931e','برتقالي','برتقالية'],p:['#8a4fd8','بنفسجي','بنفسجية']};
+const KIND={c:['دائرة',1],s:['مربع',0],t:['مثلث',0],st:['نجمة',1],h:['قلب',0]};
+const OBJ={a:['تفاحة','#e8343a','التفاحة'],st:['نجمة','#ffc21a','النجمة'],f:['وردة','#8a4fd8','الوردة'],b:['كرة','#1f7ae0','الكرة'],h:['قلب','#e2457f','القلب']};
+const OK=Object.keys(OBJ),KK=Object.keys(KIND),CK=Object.keys(COL);
+const nm=(k,c)=>KIND[k][0]+' '+COL[c][KIND[k][1]?2:1];
+const df=(k,c)=>'ال'+KIND[k][0]+' ال'+COL[c][KIND[k][1]?2:1];
+const HI='<ellipse cx="14" cy="13" rx="5" ry="3" fill="#fff" opacity=".4" transform="rotate(-30 14 13)"/>';
+function SH(k,c,z=44,x,y){
+  const s='stroke="rgba(0,0,0,.3)" stroke-width="1.6" stroke-linejoin="round"';let b='';
+  if(k==='c')b=`<circle cx="20" cy="20" r="16" fill="${c}" ${s}/>`+HI;
+  else if(k==='s')b=`<rect x="5" y="5" width="30" height="30" rx="3" fill="${c}" ${s}/>`+HI;
+  else if(k==='t')b=`<path d="M20 4L37 35H3Z" fill="${c}" ${s}/>`;
+  else if(k==='st')b=`<polygon points="20,3 24.9,14.6 37.6,15.2 27.9,23.4 31,35.8 20,29 9,35.8 12.1,23.4 2.4,15.2 15.1,14.6" fill="${c}" ${s}/>`;
+  else if(k==='h')b=`<path d="M20 35C6 25 2 16 8 10c5-5 10-2 12 2 2-4 7-7 12-2 6 6 2 15-12 25z" fill="${c}" ${s}/>`+HI;
+  else if(k==='a')b=`<path d="M20 13c-5-4-15-2-15 9s8 16 12 15c1 0 2-1 3-1s2 1 3 1c4 1 12-5 12-15S25 9 20 13z" fill="${c}" ${s}/><path d="M20 13c0-4 1-7 3-9" stroke="#6b3d1f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 8c3-4 8-4 11-2-3 3-8 4-11 2z" fill="#2fae4f"/>`+HI;
+  else if(k==='f')b=[0,72,144,216,288].map(a=>`<circle cx="${20+9*Math.cos(a*Math.PI/180)}" cy="${20+9*Math.sin(a*Math.PI/180)}" r="7.5" fill="${c}" ${s}/>`).join('')+`<circle cx="20" cy="20" r="6" fill="#ffc21a" ${s}/>`;
+  else if(k==='b')b=`<circle cx="20" cy="20" r="16" fill="${c}" ${s}/><path d="M6 15c9 4 19 4 28 0M6 25c9-4 19-4 28 0" stroke="#fff" stroke-width="3" fill="none"/>`+HI;
+  const pos=x!=null?` x="${x}" y="${y}"`:' class="sh"';
+  return `<svg${pos} viewBox="0 0 40 40" width="${z}" height="${z}" aria-hidden="true">${b}</svg>`;
+}
+const OB=(k,z=50)=>SH(k,OBJ[k][1],z);
+const GR=(n,k,z=40,col)=>n<1?'<div class="grp empty">٠</div>':`<div class="grp" style="--n:${Math.min(n,5)};--z:${z}px">${Array.from({length:n},()=>SH(k,col||OBJ[k][1],z)).join('')}</div>`;
+const CT=(a,b,z=30)=>`<div class="grp" style="--n:${Math.min(a+b,5)};--z:${z}px">${Array.from({length:a+b},(_,i)=>SH('c',i<a?'#e8343a':'#ffc21a',z)).join('')}</div>`;
+const EQ=(a,b,c)=>`<span class="eq" dir="rtl"><b>${ar(a)}</b><i>+</i><b>${ar(b)}</b>${c===undefined?'':`<i>=</i><b>${ar(c)}</b>`}</span>`;
+const TF=n=>`<div class="tf">${Array.from({length:10},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div>`;
+const BIG=n=>`<span class="big">${ar(n)}</span>`;
+const TRK=a=>`<div class="track">${a.map(x=>x==='؟'?'<span class="cell q">؟</span>':`<span class="cell">${ar(x)}</span>`).join('')}</div>`;
+const numOpts=(ans,lo,hi,r,n=3)=>{let c=[];for(const d of [1,-1,2,-2,3,-3,4]){const x=ans+d;if(x>=lo&&x<=hi&&!c.includes(x))c.push(x)}c=sh(c.slice(0,4),r).slice(0,n-1);return sh([ans,...c],r)};
+const numO=a=>a.map(x=>({h:`<span class="on">${ar(x)}</span>`,k:x}));
+function plate(n){const xs=Array.from({length:n},(_,i)=>100-n*22+i*44);return `<svg viewBox="0 0 200 110" width="200" height="110" aria-hidden="true"><ellipse cx="100" cy="82" rx="92" ry="22" fill="#e9eef3" stroke="#9aa8b6" stroke-width="2"/><ellipse cx="100" cy="80" rx="64" ry="13" fill="#fff" stroke="#cdd6df" stroke-width="2"/>${xs.map(x=>SH('a','#e8343a',44,x,36)).join('')}</svg>`}
+function DOM(a,b){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};const pip=(n,o)=>P[n].map(i=>`<circle cx="${20+(i%3)*20}" cy="${o+18+Math.floor(i/3)*20}" r="6.5" fill="#fff"/>`).join('');return `<svg viewBox="0 0 80 160" width="80" height="160" aria-hidden="true"><rect x="3" y="3" width="74" height="154" rx="12" fill="#e8343a" stroke="#a91f25" stroke-width="3"/><line x1="10" y1="80" x2="70" y2="80" stroke="#fff" stroke-width="3"/>${pip(a,2)}${pip(b,80)}</svg>`}
+function STG(set,i,z=90){let b='';
+  if(set==='plant'){b='<rect x="0" y="72" width="100" height="28" rx="6" fill="#8a5a2b"/>';
+    if(i===0)b+='<ellipse cx="50" cy="82" rx="9" ry="6" fill="#4a2c12"/><path d="M44 80q6-4 12 0" stroke="#c89a5c" stroke-width="2" fill="none"/>';
+    else if(i===1)b+='<path d="M50 74V52" stroke="#2fae4f" stroke-width="5" stroke-linecap="round"/><ellipse cx="41" cy="54" rx="10" ry="5" fill="#2fae4f" transform="rotate(-25 41 54)"/><ellipse cx="59" cy="54" rx="10" ry="5" fill="#2fae4f" transform="rotate(25 59 54)"/>';
+    else b+='<path d="M50 74V30" stroke="#2fae4f" stroke-width="5" stroke-linecap="round"/><ellipse cx="39" cy="58" rx="12" ry="5" fill="#2fae4f" transform="rotate(-25 39 58)"/><ellipse cx="61" cy="50" rx="12" ry="5" fill="#2fae4f" transform="rotate(25 61 50)"/>'+[0,72,144,216,288].map(a=>`<circle cx="${50+10*Math.cos(a*Math.PI/180)}" cy="${24+10*Math.sin(a*Math.PI/180)}" r="8" fill="#e2457f"/>`).join('')+'<circle cx="50" cy="24" r="7" fill="#ffc21a"/>';}
+  else if(set==='sky'){const bg=['#ffd9a0','#8fd0ff','#1b2a4a'][i];b=`<rect width="100" height="100" rx="12" fill="${bg}"/>`;
+    if(i===0)b+='<circle cx="50" cy="76" r="18" fill="#ff8a1a"/>';else if(i===1)b+='<circle cx="50" cy="30" r="16" fill="#ffc21a"/>'+[0,45,90,135,180,225,270,315].map(a=>`<line x1="${50+20*Math.cos(a*Math.PI/180)}" y1="${30+20*Math.sin(a*Math.PI/180)}" x2="${50+27*Math.cos(a*Math.PI/180)}" y2="${30+27*Math.sin(a*Math.PI/180)}" stroke="#ffc21a" stroke-width="3" stroke-linecap="round"/>`).join('');
+    else b+=`<circle cx="52" cy="36" r="16" fill="#ffe9a6"/><circle cx="61" cy="30" r="14" fill="${bg}"/><circle cx="22" cy="22" r="2" fill="#fff"/><circle cx="80" cy="56" r="2" fill="#fff"/><circle cx="30" cy="52" r="1.6" fill="#fff"/>`;
+    b+=`<rect x="0" y="78" width="100" height="22" fill="${i===2?'#24432b':'#5cbf5f'}"/>`;}
+  else{const h=[56,34,14][i];b=`<ellipse cx="50" cy="88" rx="30" ry="7" fill="#c7a46b"/><rect x="39" y="${84-h}" width="22" height="${h}" rx="3" fill="#fff3d6" stroke="#c9a96b" stroke-width="2"/><path d="M50 ${84-h-18}q8 10 0 16q-8-6 0-16z" fill="#ff9f1a"/><path d="M50 ${84-h-10}q3 4 0 8q-3-4 0-8z" fill="#ffe36b"/>`;}
+  return `<svg viewBox="0 0 100 100" width="${z}" height="${z}" aria-hidden="true">${b}</svg>`}
+const STW={plant:'أولًا نزرع البذرة، ثم تنمو نبتة صغيرة، ثم تصبح زهرة.',sky:'تشرق الشمس في الصباح، ثم ترتفع وقت الظهر، ثم يأتي الليل ويظهر القمر.',candle:'تكون الشمعة طويلة أولًا، ثم تقصر كلما اشتعلت.'};
+
+/* ---------- pattern helpers ---------- */
+const UNITS=['AB','ABB','AAB','ABC'];
+function els(r){const m=ri(r,0,2),ks=sh(KK,r),cs=sh(CK,r);return [0,1,2,3].map(i=>m===0?[ks[0],cs[i]]:m===1?[ks[i],cs[0]]:[ks[i],cs[i]])}
+const L2i=c=>'ABC'.indexOf(c);
+const PR=(s,E,z=40)=>`<div class="prow">${s.map(c=>c==='?'?'<span class="cell q" style="min-width:44px;height:44px;font-size:26px">؟</span>':SH(E[L2i(c)][0],COL[E[L2i(c)][1]][0],z)).join('')}</div>`;
+const isPer=s=>[1,2,3].some(p=>s.every((x,i)=>x===s[i%p]));
+const unitTxt=(u,E)=>[...u].map(c=>nm(...E[L2i(c)])).join('، ');
+function patOpts(u,E,r){const used=[...new Set(u)].map(L2i);const ids=used.length<3?[...used,3]:used;return sh(ids,r).map(i=>({h:SH(E[i][0],COL[E[i][1]][0],54),k:i}))}
+
+/* ---------- question generators ---------- */
+const G={
+sort1(r){const ks=sh(KK,r),cs=sh(CK,r),oi=ri(r,0,3),v=ri(r,0,2);let it,q,why;
+  if(v===0){it=ks.slice(0,4).map(k=>[k,cs[0],52]);it[oi][1]=cs[1];q='أيّ شكل لونه مختلف عن البقية؟';why=`كل الأشكال لونها ${COL[cs[0]][1]} إلا شكلًا واحدًا لونه ${COL[cs[1]][1]}.`}
+  else if(v===1){it=cs.slice(0,4).map(c=>[ks[0],c,52]);it[oi][0]=ks[1];q='أيّ شكل يختلف عن البقية في نوعه؟';why=`كل الأشكال من نوع «${KIND[ks[0]][0]}» إلا شكلًا واحدًا هو «${KIND[ks[1]][0]}».`}
+  else{it=[0,1,2,3].map(()=>[ks[0],cs[0],62]);it[oi][2]=30;q='أيّ شكل يختلف عن البقية في حجمه؟';why='كل الأشكال كبيرة إلا شكلًا واحدًا صغيرًا.'}
+  return{q,o:it.map((x,i)=>({h:SH(x[0],COL[x[1]][0],x[2]),k:i})),a:oi,why}},
+box(r){const byC=r()<.5,ks=sh(KK,r),cs=sh(CK,r),ans=ri(r,0,1);let b1,b2,nw,why;
+  if(byC){b1=ks.slice(0,3).map(k=>[k,cs[0]]);b2=ks.slice(1,4).map(k=>[k,cs[1]]);nw=[ks[4],cs[ans]];why=`الصندوق ${ar(ans+1)} فيه أشكال لونها ${COL[cs[ans]][1]}، والشكل الجديد لونه ${COL[cs[ans]][1]} أيضًا.`}
+  else{b1=cs.slice(0,3).map(c=>[ks[0],c]);b2=cs.slice(1,4).map(c=>[ks[1],c]);nw=[ks[ans],cs[4]];why=`الصندوق ${ar(ans+1)} فيه أشكال من نوع «${KIND[ks[ans]][0]}»، والشكل الجديد من النوع نفسه.`}
+  const bx=(a,n)=>`<div class="box"><b>الصندوق ${ar(n)}</b><div>${a.map(x=>SH(x[0],COL[x[1]][0],34)).join('')}</div></div>`;
+  return{q:'في أيّ صندوق نضع الشكل الجديد؟',v:`<div class="boxes">${bx(b1,1)}${bx(b2,2)}<div class="new"><b>الشكل الجديد</b>${SH(nw[0],COL[nw[1]][0],56)}</div></div>`,o:[0,1].map(i=>({h:`<span class="ot">الصندوق ${ar(i+1)}</span>`,k:i})),a:ans,why}},
+sort2(r){const [k,m]=sh(KK,r),[c,d]=sh(CK,r);let it,q,why;
+  if(r()<.65){it=sh([[k,c,54],[k,d,54],[m,c,54],[m,d,54]],r);q=`اختاري ${df(k,c)}.`;why=`نبحث عن شكل له خاصيتان معًا: نوعه «${KIND[k][0]}» ولونه ${COL[c][1]}.`}
+  else{const big=r()<.5,B=big?62:32,Sm=big?32:62,f=KIND[k][1];it=sh([[k,c,B],[k,c,Sm],[m,c,B],[k,d,B]],r);q=`اختاري ${df(k,c)} ${big?(f?'الكبيرة':'الكبير'):(f?'الصغيرة':'الصغير')}.`;why='نبحث عن شكل تجتمع فيه ثلاث خصائص: النوع واللون والحجم.'}
+  let a=it.findIndex(x=>x[0]===k&&x[1]===c);
+  if(/الصغير|الصغيرة/.test(q))a=it.findIndex(x=>x[0]===k&&x[1]===c&&x[2]===32);else if(/الكبير|الكبيرة/.test(q))a=it.findIndex(x=>x[0]===k&&x[1]===c&&x[2]===62);
+  return{q,o:it.map((x,i)=>({h:SH(x[0],COL[x[1]][0],x[2]),k:i})),a,why}},
+equal(r){const n=ri(r,2,6),k=pk(OK,r),ks=sh(OK.filter(x=>x!==k),r),alt=n+(r()<.5||n<3?1:-1),alt2=n+2>8?n-2:n+2,nums=sh([n,alt,alt2],r);
+  return{q:'أيّ مجموعة تساوي هذه المجموعة في العدد؟',v:GR(n,k,44),o:nums.map((x,i)=>({h:GR(x,ks[i],26),k:x})),a:n,why:`نطابق واحدًا بواحد: في المجموعة ${ar(n)}، والمجموعة المساوية فيها ${ar(n)} أيضًا.`}},
+more(r){let m=ri(r,1,7),n=ri(r,1,7);while(n===m)n=ri(r,1,7);const mo=r()<.5,[k1,k2]=sh(OK,r);const a=mo?(m>n?0:1):(m<n?0:1);
+  return{q:mo?'أيّ مجموعة فيها أشياء أكثر؟':'أيّ مجموعة فيها أشياء أقل؟',o:[{h:GR(m,k1,28),k:0},{h:GR(n,k2,28),k:1}],a,why:`في المجموعة الأولى ${ar(m)} وفي الثانية ${ar(n)}؛ نطابق واحدًا بواحد فنجد أن ${ar(mo?Math.max(m,n):Math.min(m,n))} هو ${mo?'الأكثر':'الأقل'}.`}},
+count(r,[lo,hi]){const n=ri(r,lo,hi),k=pk(OK,r),top=hi<=5?5:10;
+  return{q:`كم ${OBJ[k][0]} في الصورة؟`,v:GR(n,k,n>5?40:50),o:numO(numOpts(n,1,top,r)),a:n,why:`نعدّ واحدًا واحدًا: ${seq(n)}. إذن العدد ${ar(n)}.`}},
+read(r,[lo,hi]){const n=ri(r,lo,hi),k=pk(OK,r),top=hi<=5?5:10,nums=numOpts(n,1,top,r);
+  return{q:'أيّ مجموعة تمثّل هذا العدد؟',v:BIG(n),o:nums.map(x=>({h:GR(x,k,x>5?20:26),k:x})),a:n,why:`العدد ${ar(n)} يعني ${ar(n)} أشياء. نعدّ كل مجموعة حتى نجد ${ar(n)}.`}},
+draw(r,max){const P=[['st','نجومًا'],['h','قلوبًا'],['f','ورودًا'],['b','كراتٍ'],['a','تفاحاتٍ']],[p1,p2]=sh(P,r),a=ri(r,1,max-1),b=ri(r,1,max-a),nm2=pk(NAMES,r);
+  return{q:`رسمت ${nm2} ${p1[1]} عددها ${ar(a)}، و${p2[1]} عددها ${ar(b)}. كم شيئًا رسمت؟`,v:`<div class="row">${GR(a,p1[0],34)}${GR(b,p2[0],34)}</div>`,o:numO(numOpts(a+b,1,max,r)),a:a+b,why:`نرسم صورة ونعدّ كل الأشياء: ${seq(a+b)}. إذن رسمت ${ar(a+b)}.`}},
+zero(r){const n=r()<.5?0:ri(r,1,3);let nums=numOpts(n,0,5,r);if(!nums.includes(0))nums[nums.findIndex(x=>x!==n)]=0;
+  return{q:'كم تفاحة في الصحن؟',v:plate(n),o:numO(sh(nums,r)),a:n,why:n?`نعدّ: ${seq(n)}. في الصحن ${ar(n)}.`:'الصحن فارغ، لا يوجد فيه شيء، فالعدد صفر «٠».'}},
+above(r){const [t,u,x]=sh(OK,r),top=r()<.5;
+  const v=`<svg viewBox="0 0 260 210" width="260" height="210" aria-hidden="true"><rect x="40" y="92" width="180" height="14" rx="4" fill="#b7793f"/><rect x="52" y="104" width="12" height="92" fill="#94602f"/><rect x="196" y="104" width="12" height="92" fill="#94602f"/><line x1="10" y1="197" x2="250" y2="197" stroke="#9aa8b6" stroke-width="3"/>${SH(t,OBJ[t][1],50,105,42)}${SH(u,OBJ[u][1],50,105,146)}</svg>`;
+  return{q:`ما الشيء الموجود ${top?'فوق':'تحت'} الطاولة؟`,v,o:sh([t,u,x],r).map(k=>({h:OB(k,56),k})),a:top?t:u,why:`${OBJ[t][2]} فوق الطاولة، و${OBJ[u][2]} تحت الطاولة.`}},
+shelf(r){const ks=sh(OK,r).slice(0,3),p=ri(r,0,2);
+  const v=`<svg viewBox="0 0 200 250" width="180" height="225" aria-hidden="true"><rect x="10" y="4" width="180" height="242" rx="8" fill="#e7c08f" stroke="#a8763d" stroke-width="4"/>${[78,158,238].map(y=>`<rect x="14" y="${y}" width="172" height="8" fill="#a8763d"/>`).join('')}${ks.map((k,i)=>SH(k,OBJ[k][1],52,74,26+i*80)).join('')}</svg>`;
+  return{q:`ما الشيء الموجود في الرف ${['الأعلى','الأوسط','الأسفل'][p]}؟`,v,o:sh(ks,r).map(k=>({h:OB(k,56),k})),a:ks[p],why:`في الرف الأعلى ${OBJ[ks[0]][2]}، وفي الأوسط ${OBJ[ks[1]][2]}، وفي الأسفل ${OBJ[ks[2]][2]}.`}},
+stage(r){const set=pk(['plant','sky','candle'],r),af=r()<.5,i=af?ri(r,0,1):ri(r,1,2);
+  return{q:af?'ما الصورة التي تأتي بعد هذه الصورة؟':'ما الصورة التي تأتي قبل هذه الصورة؟',v:STG(set,i,120),o:sh([0,1,2],r).map(j=>({h:STG(set,j,84),k:j})),a:af?i+1:i-1,why:STW[set]}},
+patFind(r){const u=pk(UNITS,r),E=els(r),n=u.length,L=2*n+ri(r,0,n-1),s=Array.from({length:L},(_,i)=>u[i%n]);
+  return{q:'ما الشكل الذي يأتي بعد ذلك في النمط؟',v:PR([...s,'?'],E),o:patOpts(u,E,r),a:L2i(u[L%n]),why:`الوحدة التي تتكرر هي: ${unitTxt(u,E)}، ثم نعيدها من جديد.`}},
+patMake(r){const u=pk(UNITS,r),E=els(r),tr=Array.from({length:6},(_,i)=>u[i%u.length]),pool=[...new Set(u)];const fake=()=>{let s;do{s=Array.from({length:6},()=>pk(pool,r))}while(isPer(s)||new Set(s).size<2);return s};
+  const f1=fake();let f2=fake();while(f2.join()===f1.join())f2=fake();const rows=sh([[tr,1],[f1,0],[f2,0]],r);
+  return{q:'أيّ صف يمثّل نمطًا؟',col:1,o:rows.map((x,i)=>({h:PR(x[0],E,34),k:i})),a:rows.findIndex(x=>x[1]),why:`في النمط تتكرر الوحدة نفسها بالترتيب نفسه: ${unitTxt(u,E)}.`}},
+patMiss(r){const u=pk(UNITS,r),E=els(r),n=u.length,L=3*n,m=ri(r,1,L-2),s=Array.from({length:L},(_,i)=>i===m?'?':u[i%n]);
+  return{q:'ما الشكل الناقص في النمط؟',v:PR(s,E,36),o:patOpts(u,E,r),a:L2i(u[m%n]),why:`نبحث عن الوحدة المتكررة: ${unitTxt(u,E)}، ونكرّرها لنعرف الشكل الناقص.`}},
+cmp(r,[lo,hi]){const big=r()<.5;
+  if(hi<=10){let a=ri(r,lo,hi),b=ri(r,lo,hi);while(b===a)b=ri(r,lo,hi);const k=pk(OK,r),ans=big?Math.max(a,b):Math.min(a,b),oth=ans===a?b:a;
+    return{q:big?'أيّ العددين أكبر؟':'أيّ العددين أصغر؟',v:`<div class="duo"><div>${GR(a,k,22)}<span class="on">${ar(a)}</span></div><div>${GR(b,k,22)}<span class="on">${ar(b)}</span></div></div>`,o:numO([a,b]),a:ans,why:`${ar(ans)} ${big?'أكبر من':'أصغر من'} ${ar(oth)}؛ لأنه يأتي ${big?'بعده':'قبله'} عند العدّ.`}}
+  const ns=new Set();while(ns.size<3)ns.add(ri(r,Math.max(lo,5),hi));const a=[...ns],ans=big?Math.max(...a):Math.min(...a);
+  return{q:big?'أيّ الأعداد أكبر؟':'أيّ الأعداد أصغر؟',o:numO(sh(a,r)),a:ans,why:`العدد ${ar(ans)} يأتي ${big?'بعد':'قبل'} العددين الآخرين عند العدّ، فهو ${big?'الأكبر':'الأصغر'}.`}},
+order(r,[lo,hi]){const t=ri(r,0,2),n=ri(r,lo+1,hi-1),ans=t===0?n+1:t===1?n-1:n;
+  const cells=t===0?[n,'؟']:t===1?['؟',n]:[n-1,'؟',n+1];const q=t===0?`ما العدد الذي يأتي بعد ${ar(n)}؟`:t===1?`ما العدد الذي يأتي قبل ${ar(n)}؟`:`ما العدد الذي يأتي بين ${ar(n-1)} و${ar(n+1)}؟`;
+  return{q,v:TRK(cells),o:numO(numOpts(ans,lo,hi,r)),a:ans,why:`نعدّ بالترتيب: ${ar(n-1)}، ${ar(n)}، ${ar(n+1)}.`}},
+ordinal(r){const ks=sh(OK,r),p=ri(r,0,4),v=`<div class="queue"><span class="flag">البداية</span>${ks.map(k=>OB(k,48)).join('')}</div>`,why=`نعدّ من جهة البداية: ${ks.map((k,i)=>ORD[i]+': '+OBJ[k][2]).join('، ')}.`;
+  if(r()<.6){const o=sh([ks[p],...sh(ks.filter(k=>k!==ks[p]),r).slice(0,2)],r);return{q:`ما الشيء ${ORD[p]} من البداية؟`,v,o:o.map(k=>({h:OB(k,56),k})),a:ks[p],why}}
+  const o=sh([p,...sh([0,1,2,3,4].filter(x=>x!==p),r).slice(0,2)],r);return{q:`ما ترتيب ${OBJ[ks[p]][2]} من البداية؟`,v,o:o.map(x=>({h:`<span class="ot">${ORD[x]}</span>`,k:x})),a:p,why}},
+teen(r,[lo,hi]){const n=ri(r,lo,hi),why=`عشرة و${ar(n-10)} تساوي ${ar(n)}.`;
+  if(r()<.6)return{q:'ما العدد الذي يمثّله الشكل؟',v:`<div class="tfs">${TF(10)}${TF(n-10)}</div>`,o:numO(numOpts(n,10,20,r)),a:n,why};
+  return{q:`العدد ${ar(n)} يتكوّن من:`,v:BIG(n),o:numOpts(n-10,0,10,r).map(x=>({h:`<span class="ot">عشرة و${ar(x)}</span>`,k:x})),a:n-10,why}},
+patNum(r){const st=r()<.6?1:2,s0=ri(r,1,20-st*4),s=Array.from({length:5},(_,i)=>s0+i*st),m=ri(r,1,4);
+  return{q:'ما العدد الناقص في النمط؟',v:TRK(s.map((x,i)=>i===m?'؟':x)),o:numO(numOpts(s[m],1,20,r)),a:s[m],why:`كل عدد يزيد ${st===1?'واحدًا':'اثنين'} على العدد الذي قبله.`}},
+story(r){const C=[[(n,a,b)=>`مع ${n} كرات عددها ${ar(a)}، وأعطتها أختها كرات عددها ${ar(b)}. كم كرةً مع ${n} الآن؟`,'b'],[(n,a,b)=>`في السلة تفاحات عددها ${ar(a)}، ووضعت ${n} فيها تفاحات عددها ${ar(b)}. كم تفاحةً في السلة الآن؟`,'a'],[(n,a,b)=>`قطفت ${n} ورودًا عددها ${ar(a)}، ثم قطفت ورودًا عددها ${ar(b)}. كم وردةً قطفت؟`,'f'],[(n,a,b)=>`في اللوحة نجوم عددها ${ar(a)}، ورسمت ${n} نجومًا عددها ${ar(b)}. كم نجمةً في اللوحة الآن؟`,'st']];
+  const [f,k]=pk(C,r),a=ri(r,1,6),b=ri(r,1,Math.min(4,10-a));
+  return{q:f(pk(NAMES,r),a,b),v:`<div class="row">${GR(a,k,34)}<b class="plus">+</b>${GR(b,k,34)}</div>`,o:numO(numOpts(a+b,1,10,r)),a:a+b,why:`نجمع المجموعتين: ${EQ(a,b,a+b)}`}},
+storyM(r){const C=[(a,b)=>`في الصف طالبات عددهن ${ar(a)}، ودخلت طالبات عددهن ${ar(b)}. كم طالبةً في الصف الآن؟`,(a,b)=>`على الشجرة عصافير عددها ${ar(a)}، وجاءت عصافير عددها ${ar(b)}. كم عصفورًا على الشجرة؟`,(a,b)=>`في الموقف سيارات عددها ${ar(a)}، ودخلت سيارات عددها ${ar(b)}. كم سيارةً في الموقف؟`];
+  const a=ri(r,1,6),b=ri(r,1,Math.min(4,10-a));
+  return{q:pk(C,r)(a,b),v:CT(a,b,34),o:numO(numOpts(a+b,1,10,r)),a:a+b,why:`نمثّل المسألة بالقطع: ${ar(a)} حمراء و${ar(b)} صفراء، ثم نعدّها كلها: ${EQ(a,b,a+b)}`}},
+addModel(r){const a=ri(r,1,6),b=ri(r,1,Math.min(5,10-a));
+  return{q:'ما ناتج الجمع؟',v:`<div class="row">${GR(a,'c',30,'#e8343a')}<b class="plus">+</b>${GR(b,'c',30,'#1f7ae0')}</div>${EQ(a,b,'؟')}`,o:numO(numOpts(a+b,1,12,r)),a:a+b,why:`نعدّ كل القطع: ${seq(a+b)}. إذن ${EQ(a,b,a+b)}`}},
+addSent(r){const a=ri(r,1,5),b=ri(r,1,Math.min(4,9-a)),s=a+b,[k1,k2]=sh(OK,r),o=sh([{h:EQ(a,b,s),k:0},{h:EQ(a,b,s+1),k:1},{h:EQ(a,b+1,s+1),k:2}],r);
+  return{q:'أيّ جملة جمع تناسب الصورة؟',col:1,v:`<div class="row">${GR(a,k1,34)}${GR(b,k2,34)}</div>`,o,a:0,why:`في الصورة ${ar(a)} و${ar(b)}، والمجموع ${ar(s)}. فالجملة: ${EQ(a,b,s)}`}},
+addZero(r){const a=ri(r,1,9),zf=r()<.5,x=zf?0:a,y=zf?a:0,g=n=>n?GR(n,'a',28):'<div class="grp empty">لا شيء</div>';
+  return{q:'ما ناتج الجمع؟',v:`<div class="row">${g(x)}<b class="plus">+</b>${g(y)}</div>${EQ(x,y,'؟')}`,o:numO(numOpts(a,0,10,r)),a,why:`عندما نجمع صفرًا إلى عدد يبقى العدد نفسه: ${EQ(x,y,a)}`}},
+make(r,[lo,hi]){const t=ri(r,lo,hi);
+  if(r()<.5){const a=ri(r,1,t-1),d1=t+1,d2=t-1,p=s=>{const x=ri(r,1,s-1);return[x,s-x]};const o=sh([{h:EQ(a,t-a),k:0},{h:EQ(...p(d1)),k:1},{h:EQ(...p(Math.max(2,d2))),k:2}],r);
+    return{q:`أيّ جملة ناتجها ${ar(t)}؟`,col:1,o,a:0,why:`${ar(a)} و${ar(t-a)} يكوّنان ${ar(t)}: ${EQ(a,t-a,t)}`}}
+  const a=ri(r,1,t-1);return{q:'ما العدد الناقص؟',v:`${CT(a,t-a,28)}${EQ(a,'؟',t)}`,o:numO(numOpts(t-a,0,t,r)),a:t-a,why:`لدينا ${ar(t)} قطع: ${ar(a)} حمراء، والباقي ${ar(t-a)} صفراء. ${EQ(a,t-a,t)}`}},
+vert(r){const a=ri(r,1,6),b=ri(r,1,6);
+  return{q:'ما ناتج الجمع؟',v:`<div class="vrow">${DOM(a,b)}<div class="vert"><span></span><b>${ar(a)}</b><i>+</i><b>${ar(b)}</b><hr><span></span><b style="color:var(--red)">؟</b></div></div>`,o:numO(numOpts(a+b,2,12,r)),a:a+b,why:`نعدّ نقاط الدومينو العلوية ${ar(a)} والسفلية ${ar(b)}: ${EQ(a,b,a+b)}`}}
+};
+
+/* ---------- curriculum (from the book's contents) ---------- */
+const L=(t,p,g,a,i,v,s,tp,w)=>({t,p,g,a,i,v,s,tp,w});
+const RW=['أنظر إلى العدد وأقرؤه بصوت عالٍ.','أختار المجموعة التي فيها العدد نفسه من الأشياء.','أكتب العدد من الأعلى إلى الأسفل في لوحة الكتابة.'];
+const CNT=['أشير إلى كل شيء مرة واحدة فقط.','أقول عددًا مع كل إشارة بالترتيب.','آخر عدد أقوله هو عدد الأشياء.'];
+const PS4=(a,b,c,d)=>['أفهم: '+a,'أخطّط: '+b,'أحلّ: '+c,'أتحقّق: '+d];
+const CH=[
+{t:'المقارنة والتصنيف',p:9,c:'#e8343a',L:[
+ L('التصنيف وفق خاصية واحدة',10,'sort1',0,'أصنّف الأشياء حسب خاصية واحدة: اللون أو الشكل أو الحجم.',['أصنّف','خاصية','مختلف'],['أنظر إلى الأشياء جيدًا.','أبحث عن الشيء المشترك بينها: اللون أو الشكل أو الحجم.','أجمع المتشابه معًا، وأحدّد الشيء المختلف.'],'اسألي نفسك: هل لها اللون نفسه؟ الشكل نفسه؟ الحجم نفسه؟'),
+ L('أحلّ المسألة: أمثّلها',12,'box',0,'أمثّل المسألة بالأشياء لأعرف المجموعة المناسبة لكل شيء.',['أمثّل','مجموعة'],PS4('بأيّ خاصية جُمعت أشياء كل صندوق؟','أنظر إلى الشكل الجديد وخاصيته.','أضعه مع الأشياء التي تشبهه.','هل يشبه الشكل أشياء الصندوق فعلًا؟'),'ابحثي أولًا عن سبب تجميع الأشكال في كل صندوق.'),
+ L('التصنيف وفق أكثر من خاصية',14,'sort2',0,'أصنّف الأشياء وفق خاصيتين أو أكثر معًا.',['اللون','الشكل','الحجم'],['أقرأ الخصائص المطلوبة كلها.','أستبعد كل شيء تنقصه إحدى الخصائص.','أختار الشيء الذي تجتمع فيه الخصائص كلها.'],'لا يكفي أن يتشابه اللون فقط؛ تأكّدي من الشكل والحجم أيضًا.'),
+ L('يساوي',18,'equal',0,'أقارن بين مجموعتين بالمطابقة واحدًا بواحد لأعرف إن كانتا متساويتين.',['يساوي','متساويتان','أطابق'],['أصل كل شيء في المجموعة الأولى بشيء في الثانية.','إذا لم يتبقَّ شيء دون وصل فالمجموعتان متساويتان.'],'صِلي واحدًا بواحد؛ إن لم يتبقَّ شيء فهما متساويتان.'),
+ L('أكثر من، أقل من',20,'more',0,'أقارن بين مجموعتين لأعرف أيّهما فيها أشياء أكثر وأيّهما أقل.',['أكثر من','أقل من'],['أطابق الأشياء واحدًا بواحد.','المجموعة التي يتبقّى منها أشياء هي الأكثر.','المجموعة الأخرى هي الأقل.'],'المجموعة التي يتبقّى منها أشياء بعد المطابقة هي الأكثر.')]},
+{t:'الأعداد حتى ٥',p:27,c:'#1590d8',L:[
+ L('الأعداد ١، ٢، ٣',28,'count',[1,3],'أعدّ الأشياء حتى ٣ وأعرف كم عددها.',['واحد','اثنان','ثلاثة'],CNT,'أشيري إلى كل شيء مرة واحدة ولا تكرّري.'),
+ L('قراءة الأعداد ١، ٢، ٣ وكتابتها',30,'read',[1,3],'أقرأ الأعداد ١، ٢، ٣ وأكتبها.',['١','٢','٣'],RW,'العدد يدلّ على كم شيئًا في المجموعة.',[1,2,3]),
+ L('العددان ٤، ٥',32,'count',[4,5],'أعدّ الأشياء حتى ٥.',['أربعة','خمسة'],CNT,'عدّي بالترتيب: ١، ٢، ٣، ٤، ٥، وتوقّفي عند آخر شيء.'),
+ L('قراءة العددين ٤، ٥ وكتابتهما',36,'read',[4,5],'أقرأ العددين ٤، ٥ وأكتبهما.',['٤','٥'],RW,'خمسة أشياء تملأ صفًّا كاملًا في الإطار الخماسي.',[4,5]),
+ L('أحلّ المسألة: أرسم صورة',38,'draw',5,'أرسم صورة تساعدني على حل المسألة.',['أرسم','أعدّ'],PS4('ماذا أعرف؟ وماذا أريد أن أعرف؟','أرسم الأشياء المذكورة في المسألة.','أعدّ الأشياء كلها في الرسم.','هل رسمت العدد الصحيح من كل نوع؟'),'ارسمي كل شيء في المسألة ثم عدّي الرسم كله.'),
+ L('قراءة العدد صفر وكتابته',40,'zero',0,'أعرف أن الصفر يعني «لا شيء»، وأقرؤه وأكتبه.',['صفر','٠'],['إذا لم يكن هناك أي شيء فالعدد صفر.','نكتب الصفر هكذا: ٠.'],'الصحن الفارغ = صفر.',[0])]},
+{t:'الموقع والنمط',p:47,c:'#f39a1e',L:[
+ L('فوق، تحت',48,'above',0,'أستعمل «فوق» و«تحت» لأصف موقع الأشياء.',['فوق','تحت'],['أحدّد الشيء الذي أصف موقعه.','أنظر: هل هو أعلى من الشيء الآخر أم أسفل منه؟'],'«فوق» تعني أعلى من الشيء، و«تحت» تعني أسفل منه.'),
+ L('أعلى، أوسط، أسفل',50,'shelf',0,'أصف موقع الأشياء باستعمال: أعلى، أوسط، أسفل.',['أعلى','أوسط','أسفل'],['الرف الأعلى هو الأقرب إلى السقف.','الرف الأسفل هو الأقرب إلى الأرض.','الرف الأوسط بينهما.'],'ابدئي من فوق: أعلى، ثم أوسط، ثم أسفل.'),
+ L('قبل، بعد',52,'stage',0,'أرتّب الأحداث وأستعمل «قبل» و«بعد».',['قبل','بعد','أولًا','ثم'],['أفكّر: ماذا يحدث أولًا؟','ثم ماذا يحدث بعده؟','أرتّب الصور من الأول إلى الأخير.'],'ما يحدث أولًا يأتي «قبل»، وما يحدث لاحقًا يأتي «بعد».'),
+ L('تحديد الأنماط',56,'patFind',0,'أحدّد النمط وأكمله.',['نمط','وحدة النمط','يتكرّر'],['أبحث عن الجزء الذي يتكرر (وحدة النمط).','أقرأ النمط بصوت عالٍ لأسمع التكرار.','أكمل بالشكل الذي يأتي بعده.'],'اقرئي النمط بصوت عالٍ: أحمر، أزرق، أحمر، أزرق...'),
+ L('إنشاء الأنماط',58,'patMake',0,'أنشئ أنماطًا وأميّز النمط من غيره.',['أنشئ','نمط'],['أختار وحدة مثل: دائرة، مربع.','أكرّر الوحدة نفسها بالترتيب نفسه مرات عدة.'],'النمط يكرّر الوحدة نفسها دائمًا وبالترتيب نفسه.'),
+ L('أحلّ المسألة: أبحث عن نمط',60,'patMiss',0,'أبحث عن نمط لأحلّ المسألة.',['أبحث','الناقص'],PS4('ما الشيء الناقص؟','أبحث عن وحدة النمط.','أكرّر الوحدة لأعرف الناقص.','أقرأ النمط كاملًا بعد الإكمال.'),'جِدي الوحدة المتكررة أولًا، ثم كرّريها.')]},
+{t:'الأعداد حتى ١٠',p:67,c:'#7a4fd1',L:[
+ L('الأعداد ٦، ٧، ٨',68,'count',[6,8],'أعدّ الأشياء حتى ٨.',['ستة','سبعة','ثمانية'],CNT,'خمسة في الصف الأول ثم أكملي العدّ: ٦، ٧، ٨.'),
+ L('قراءة الأعداد ٦، ٧، ٨ وكتابتها',70,'read',[6,8],'أقرأ الأعداد ٦، ٧، ٨ وأكتبها.',['٦','٧','٨'],RW,'انتبهي: ٧ مفتوح من الأعلى، و٨ مفتوح من الأسفل.',[6,7,8]),
+ L('العددان ٩، ١٠',72,'count',[9,10],'أعدّ الأشياء حتى ١٠.',['تسعة','عشرة'],CNT,'عشرة أشياء تملأ إطار العشرة كاملًا.'),
+ L('قراءة العددين ٩، ١٠ وكتابتهما',74,'read',[9,10],'أقرأ العددين ٩، ١٠ وأكتبهما.',['٩','١٠'],RW,'العدد ١٠ يُكتب برقمين: ١ ثم ٠.',[9,10]),
+ L('أحلّ المسألة: أرسم صورة',78,'draw',10,'أرسم صورة لأحلّ المسألة.',['أرسم','أعدّ'],PS4('ماذا أعرف؟ وماذا أريد أن أعرف؟','أرسم كل نوع من الأشياء.','أعدّ الرسم كله.','أعيد العدّ للتأكد.'),'ارسمي، ثم عدّي، ثم أعيدي العدّ للتأكد.'),
+ L('مقارنة الأعداد حتى ١٠',80,'cmp',[0,10],'أقارن بين عددين حتى ١٠.',['أكبر من','أصغر من','يساوي'],['أمثّل كل عدد بمجموعة.','أطابق المجموعتين واحدًا بواحد.','العدد الذي يأتي بعد عند العدّ هو الأكبر.'],'العدد الذي يأتي بعد عند العدّ أكبر.'),
+ L('ترتيب الأعداد حتى ١٠',82,'order',[0,10],'أرتّب الأعداد حتى ١٠ وأعرف ما قبل العدد وما بعده.',['قبل','بعد','بين'],['أعدّ بالترتيب من ٠ إلى ١٠.','العدد الذي بعد يزيد واحدًا، والذي قبل ينقص واحدًا.'],'عدّي بصوت عالٍ لتعرفي ما قبل العدد وما بعده.'),
+ L('العدد الترتيبي',84,'ordinal',0,'أستعمل الأعداد الترتيبية لأصف موقع شيء في صف.',['الأول','الثاني','الثالث','الرابع','الخامس'],['أحدّد بداية الصف.','أعدّ من البداية: الأول، الثاني، الثالث...'],'ابدئي العدّ دائمًا من جهة البداية.')]},
+{t:'الأعداد حتى ٢٠',p:91,c:'#12a89a',L:[
+ L('العددان ١١، ١٢',92,'teen',[11,12],'أقرأ العددين ١١، ١٢ وأمثّلهما بعشرة وآحاد.',['عشرة','أحد عشر','اثنا عشر'],['أملأ إطار العشرة أولًا.','أعدّ الباقي بعد العشرة.','١١ = عشرة وواحد، ١٢ = عشرة واثنان.'],'املئي العشرة أولًا ثم عدّي الباقي.',[11,12]),
+ L('الأعداد ١٣، ١٤، ١٥',94,'teen',[13,15],'أقرأ الأعداد ١٣، ١٤، ١٥ وأمثّلها.',['ثلاثة عشر','أربعة عشر','خمسة عشر'],['أملأ إطار العشرة.','أعدّ الآحاد الباقية.'],'١٥ = عشرة وخمسة.',[13,14,15]),
+ L('العددان ١٦، ١٧',96,'teen',[16,17],'أقرأ العددين ١٦، ١٧ وأمثّلهما.',['ستة عشر','سبعة عشر'],['أملأ إطار العشرة.','أعدّ الآحاد الباقية.'],'١٧ = عشرة وسبعة.',[16,17]),
+ L('أحلّ المسألة: أبحث عن نمط',98,'patNum',0,'أبحث عن نمط في الأعداد لأجد العدد الناقص.',['نمط','يزيد'],PS4('ما العدد الناقص؟','أنظر كم يزيد كل عدد على الذي قبله.','أكمل بالزيادة نفسها.','أقرأ الأعداد كلها بالترتيب.'),'انظري: هل يزيد كل عدد واحدًا أم اثنين؟'),
+ L('الأعداد ١٨، ١٩، ٢٠',102,'teen',[18,20],'أقرأ الأعداد ١٨، ١٩، ٢٠ وأمثّلها.',['ثمانية عشر','تسعة عشر','عشرون'],['أملأ إطار العشرة.','أعدّ الباقي في الإطار الثاني.','٢٠ = عشرتان.'],'عشرون = إطاران ممتلئان.',[18,19,20]),
+ L('مقارنة الأعداد حتى ٢٠',104,'cmp',[0,20],'أقارن بين الأعداد حتى ٢٠.',['أكبر','أصغر'],['أنظر إلى العشرات والآحاد.','العدد الذي يأتي بعد عند العدّ هو الأكبر.'],'استعيني بخط الأعداد: الأكبر يأتي بعد.'),
+ L('ترتيب الأعداد حتى ٢٠',106,'order',[0,20],'أرتّب الأعداد حتى ٢٠.',['قبل','بعد','بين'],['أعدّ بالترتيب حتى ٢٠.','أجد العدد الذي قبل أو بعد أو بين.'],'العدد الذي بعد يزيد واحدًا.')]},
+{t:'الجمع',p:113,c:'#e2457f',L:[
+ L('قصص الجمع',114,'story',0,'أحلّ قصص الجمع بضمّ مجموعتين معًا.',['أجمع','الكل','معًا'],['أقرأ القصة وأعرف المجموعتين.','أضمّ المجموعتين معًا.','أعدّ الكل.'],'كلمات مثل «جاءت» و«أعطتها» و«وضعت» تعني أننا نجمع.'),
+ L('تمثيل الجمع',116,'addModel',0,'أمثّل الجمع بالقطع لأجد المجموع.',['المجموع','زائد'],['أمثّل العدد الأول بقطع.','أضيف قطع العدد الثاني.','أعدّ القطع كلها.'],'مثّلي كل عدد بلون، ثم عدّي القطع كلها.'),
+ L('جمل الجمع',118,'addSent',0,'أكتب جملة جمع باستعمال + و =.',['زائد (+)','يساوي (=)','جملة الجمع','ناتج الجمع'],['أكتب العدد الأول.','أكتب + ثم العدد الثاني.','أكتب = ثم ناتج الجمع.'],'جملة الجمع: عدد + عدد = الناتج.'),
+ L('الجمع إلى الصفر',120,'addZero',0,'أعرف أن جمع الصفر إلى عدد يعطي العدد نفسه.',['صفر'],['الصفر يعني لا شيء.','إذا أضفت لا شيء يبقى العدد كما هو.'],'أي عدد + ٠ = العدد نفسه.'),
+ L('أحلّ المسألة: أمثّلها',124,'storyM',0,'أمثّل مسألة الجمع بالقطع لأحلّها.',['أمثّل','القطع'],PS4('ماذا أعرف؟ وماذا أريد أن أعرف؟','أمثّل كل عدد بقطع من لون مختلف.','أعدّ القطع كلها.','أكتب جملة الجمع وأتأكد.'),'مثّلي كل عدد في المسألة بلون مختلف.'),
+ L('تكوين الأعداد ٤، ٥، ٦',126,'make',[4,6],'أكوّن الأعداد ٤، ٥، ٦ بطرائق مختلفة.',['أكوّن','طرائق'],['أقسم القطع إلى لونين.','أكتب جملة جمع لكل طريقة.'],'٥ = ٤ + ١ = ٣ + ٢ … هناك طرائق كثيرة.'),
+ L('تكوين الأعداد ٧، ٨، ٩',128,'make',[7,9],'أكوّن الأعداد ٧، ٨، ٩ بطرائق مختلفة.',['أكوّن'],['أبدأ بعدد القطع الحمراء.','أعدّ ما ينقص حتى أصل إلى العدد.'],'ابدئي بالعدد الأول وعدّي إلى الأمام حتى تصلي.'),
+ L('تكوين الأعداد ١٠، ١١، ١٢',130,'make',[10,12],'أكوّن الأعداد ١٠، ١١، ١٢ بطرائق مختلفة.',['أكوّن','عشرة'],['أستعمل إطار العشرة.','أعدّ ما ينقص حتى أصل إلى العدد.'],'كم يحتاج العدد ليصل إلى عشرة؟ ثم أكملي.'),
+ L('الجمع الرأسي',132,'vert',0,'أجمع أفقيًّا ورأسيًّا.',['أفقي','رأسي','ناتج الجمع'],['أكتب العدد الأول في الأعلى.','أكتب العدد الثاني تحته وإشارة + بجانبه.','أرسم خطًّا وأكتب الناتج تحته.'],'الجمع الرأسي هو الجمع نفسه، لكن نكتب الأعداد بعضها تحت بعض.')]}
+];
+CH.forEach((c,i)=>c.L.forEach((l,j)=>{l.sk=`${i+1}-${j+1}`;l.ci=i;l.li=j}));
+const LES=sk=>{const [c,l]=sk.split('-').map(Number);return CH[c-1]?.L[l-1]};
+function GEN(l,seed){const q=G[l.g](rng(seed),l.a);q.sk=l.sk;return q}
+function mkTest(ci,ty){const Ls=CH[ci].L,N=Math.max(8,Ls.length),out=[];for(let i=0;i<N;i++)out.push(GEN(Ls[i%Ls.length],(ci+1)*1000+(ty==='pre'?0:500)+i*37));return out}
+
+/* ---------- storage ---------- */
+const KEY='riyadiyati-g1-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.st))S={st:[],cur:null,at:[],done:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const me=()=>S.st.find(s=>s.id===S.cur);
+const latest=(sid,ch,ty)=>S.at.filter(a=>a.sid===sid&&a.ch===ch&&a.ty===ty).sort((x,y)=>y.d-x.d)[0];
+const pct=a=>a?Math.round(100*a.r.reduce((s,x)=>s+x.ok,0)/a.r.length):null;
+const skMap=a=>{const m={};if(a)a.r.forEach(x=>{(m[x.sk]=m[x.sk]||{c:0,t:0});m[x.sk].c+=x.ok;m[x.sk].t++});return m};
+const lvl=p=>p>=80?['ok','متقنة']:p>=50?['mid','قريبة من الإتقان']:['bad','تحتاج دعمًا'];
+const STAR=f=>`<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 24.9,14.6 37.6,15.2 27.9,23.4 31,35.8 20,29 9,35.8 12.1,23.4 2.4,15.2 15.1,14.6" fill="${f?'#ffc21a':'none'}" stroke="${f?'#d99c00':'#9aa8b6'}" stroke-width="2.4"/></svg>`;
+const STARS=n=>`<span class="stars" aria-label="${ar(n)} نجوم">${[1,2,3].map(i=>STAR(i<=n)).join('')}</span>`;
+const SPK='<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#3b2a00"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#3b2a00" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+function say(t){try{const u=new SpeechSynthesisUtterance(strip(t));u.lang='ar-SA';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^ar/.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){flash('القراءة الصوتية غير متاحة على هذا الجهاز')}}
+function flash(t){const d=document.createElement('div');d.className='flash';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ---------- quiz ---------- */
+function card(q,reveal){return `<div class="qcard pop"><div class="qhead"><button class="spk" data-say="${esc(q.q)}" aria-label="استمعي إلى السؤال">${SPK}</button><p class="qt">${q.q}</p></div>${q.v?`<div class="vis">${q.v}</div>`:''}<div class="opts${q.col?' col':''}">${q.o.map(o=>`<button class="opt${reveal&&String(o.k)===String(q.a)?' ok':''}" data-k="${esc(o.k)}"${reveal?' tabindex="-1"':''}>${o.h}</button>`).join('')}</div>${reveal?`<div class="fb good"><b>الحل:</b><p>${q.why}</p></div>`:'<div class="fb" hidden></div>'}</div>`}
+function quiz(el,qs,mode,done){let i=0,lock=false;const res=[];
+  const draw=()=>{lock=false;const q=qs[i];el.innerHTML=`<div class="dots">${qs.map((_,j)=>`<i class="${j<i?(mode==='test'?'d':(res[j].ok?'g':'r')):j===i?'c':''}"></i>`).join('')}</div><p class="qn">السؤال ${ar(i+1)} من ${ar(qs.length)}</p>${card(q)}`;
+    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b,q));};
+  const next=()=>{i++;if(i<qs.length){draw();el.scrollIntoView({block:'start',behavior:'smooth'})}else done(res)};
+  const pick=(b,q)=>{if(lock)return;lock=true;const ok=b.dataset.k===String(q.a);res.push({sk:q.sk,ok:ok?1:0});
+    if(mode==='test'){b.classList.add('sel');setTimeout(next,450);return}
+    b.classList.add(ok?'ok':'no');if(!ok)el.querySelectorAll('.opt').forEach(x=>{if(x.dataset.k===String(q.a))x.classList.add('ok')});
+    const fb=el.querySelector('.fb');fb.hidden=false;fb.className='fb '+(ok?'good':'bad');
+    fb.innerHTML=`<b>${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'لا بأس، لنتعلّم معًا:'}</b><p>${q.why}</p><button class="btn sky" type="button">${i<qs.length-1?'السؤال التالي':'إنهاء التدريب'}</button>`;
+    fb.querySelector('button').onclick=next;fb.querySelector('button').focus({preventScroll:true});};
+  draw();}
+
+/* ---------- feedback text ---------- */
+function chFb(pre,post){
+  if(pre==null&&post==null)return 'لم تبدئي هذا الفصل بعد. ابدئي بالاختبار القبلي لنعرف ما تعرفينه.';
+  if(post==null)return pre>=80?'بداية ممتازة! تعرفين كثيرًا من مهارات هذا الفصل. راجعي الدروس سريعًا ثم أدّي الاختبار البعدي.':pre>=50?'بداية جيدة. تعلّمي الدروس بالترتيب وتدرّبي، ثم أدّي الاختبار البعدي لتري تقدّمك.':'لا بأس، هذا الفصل جديد عليك. سنتعلّم الدروس معًا خطوة خطوة، ثم نؤدي الاختبار البعدي.';
+  const g=pre==null?null:post-pre,gt=g==null?'':g>0?` تقدّمتِ ${ar(g)} درجة من ١٠٠ عن الاختبار القبلي.`:g===0?' حافظتِ على مستواكِ.':' درجتك أقل من القبلي، فلنراجع الدروس معًا.';
+  return (post>=80?'أحسنتِ! أتقنتِ مهارات هذا الفصل.':post>=50?'تقدّم جيد! راجعي الدروس المحددة بالأصفر والأحمر ثم أعيدي الاختبار البعدي.':'تحتاجين إلى دعم في هذا الفصل؛ نراجع الدروس المحددة بالأحمر ثم نعيد الاختبار البعدي.')+gt;}
+function skillFb(sk,p){const l=LES(sk);const [c,t]=lvl(p);const link=`<a href="#l-${sk}">راجعي الدرس (ص ${ar(l.p)})</a>`;
+  return `<li class="${c}"><b>${esc(l.t)} — <span class="pill ${c}">${t} ${ar(p)}٪</span></b>${c==='ok'?'أتقنتِ هذه المهارة، أحسنتِ!':c==='mid'?`قريبة جدًا! ${l.tp} ${link}`:`لنتعلّمها معًا من جديد. ${l.tp} ${link}`}</li>`}
+function cmpBars(pre,post){return `<div class="cmp"><div class="pre"><span>القبلي</span><div class="bar"><i style="width:${pre||0}%"></i></div><span>${pre==null?'—':ar(pre)+'٪'}</span></div><div class="post"><span>البعدي</span><div class="bar"><i style="width:${post||0}%"></i></div><span>${post==null?'—':ar(post)+'٪'}</span></div></div>`}
+
+/* ---------- views ---------- */
+const app=$('#app');
+function HERO(){const C=['#e8343a','#ffc21a','#2fae4f','#f7931e','#8a4fd8'],s=40;let g='';
+  for(let t=1;t<=5;t++){const x=470-t*82,c=C[t-1];for(let h=0;h<t;h++){const y=246-(h+1)*s;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c}" stroke="rgba(0,0,0,.25)"/><polygon points="${x},${y} ${x+12},${y-12} ${x+s+12},${y-12} ${x+s},${y}" fill="${c}"/><polygon points="${x},${y} ${x+12},${y-12} ${x+s+12},${y-12} ${x+s},${y}" fill="#fff" opacity=".38"/><polygon points="${x+s},${y} ${x+s+12},${y-12} ${x+s+12},${y+s-12} ${x+s},${y+s}" fill="${c}"/><polygon points="${x+s},${y} ${x+s+12},${y-12} ${x+s+12},${y+s-12} ${x+s},${y+s}" fill="#000" opacity=".2"/>`}
+    g+=`<circle cx="${x+20}" cy="276" r="19" fill="#fff"/><text x="${x+20}" y="287" text-anchor="middle" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="28" fill="#0f5f97">${ar(t)}</text>`}
+  return `<svg viewBox="0 0 520 300" role="img" aria-label="أبراج مكعبات للعد من واحد إلى خمسة"><circle cx="70" cy="62" r="34" fill="#ffc21a"/><circle cx="70" cy="62" r="46" fill="#ffc21a" opacity=".25"/>${SH('st','#fff',26,170,30)}${SH('st','#fff',18,250,70)}<rect x="0" y="246" width="520" height="54" fill="rgba(0,0,0,.12)"/>${g}</svg>`}
+function home(){const s=me();
+  app.innerHTML=`<section class="hero"><div class="wrap"><div><h1>رياضيات الصف الأول</h1><span class="byline">إعداد المعلمة/ عليّه الشمراني</span><p>${s?`مرحبًا يا ${esc(s.name)}! `:''}دروس تفاعلية من كتاب الرياضيات – الفصل الدراسي الأول، مع اختبارات قبلية وبعدية، وتقرير يوضّح تقدّمك ونصائح لكل مهارة.</p><div class="btns"><a class="btn" href="${s?'#ch-1':'#login'}">${s?'ابدئي التعلّم':'ادخلي باسمك وابدئي'}</a><a class="btn alt" href="#report">تقريري</a></div></div>${HERO()}</div></section>
+  <section class="band"><div class="wrap"><h2>كيف نتعلّم؟</h2><div class="steps"><div><i>١</i><b>الاختبار القبلي</b><span>نعرف ما تعرفينه قبل الدروس.</span></div><div><i>٢</i><b>الدروس والتدريب</b><span>شرح ومثال محلول وتدريب بنجوم.</span></div><div><i>٣</i><b>الاختبار البعدي</b><span>نقيس تقدّمك بعد التعلّم.</span></div><div><i>٤</i><b>التقرير والتغذية الراجعة</b><span>نصيحة لكل مهارة ورابط للمراجعة.</span></div></div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><h2>فصول الكتاب</h2><div class="grid">${CH.map((c,i)=>{const d=s?Object.keys(S.done[s.id]||{}).filter(k=>k.startsWith((i+1)+'-')).length:0,pr=s?pct(latest(s.id,i+1,'pre')):null,po=s?pct(latest(s.id,i+1,'post')):null;
+    return `<a class="chc" href="#ch-${i+1}" style="--c:${c.c}"><div class="chh"><span class="num">${ar(i+1)}</span><div><h3>${c.t}</h3><span class="sub">${ar(c.L.length)} دروس · يبدأ ص ${ar(c.p)}</span></div></div><div class="bar" aria-label="نسبة الدروس المنجزة"><i style="width:${Math.round(100*d/c.L.length)}%"></i></div><div class="pills"><span class="pill">الدروس ${ar(d)}/${ar(c.L.length)}</span><span class="pill ${pr==null?'':lvl(pr)[0]}">القبلي ${pr==null?'—':ar(pr)+'٪'}</span><span class="pill ${po==null?'':lvl(po)[0]}">البعدي ${po==null?'—':ar(po)+'٪'}</span></div></a>`}).join('')}</div></div></section>`}
+function chapter(ci){const c=CH[ci],s=me(),n=ci+1,pr=s?pct(latest(s.id,n,'pre')):null,po=s?pct(latest(s.id,n,'post')):null,dn=s?S.done[s.id]||{}:{};
+  app.innerHTML=`<section class="chban" style="--c:${c.c}"><div class="wrap"><span class="num">${ar(n)}</span><div><div class="crumb"><a href="#home">الرئيسية</a> ‹ الفصل ${ar(n)}</div><h1>${c.t}</h1><p>${ar(c.L.length)} دروس · من صفحة ${ar(c.p)} في الكتاب</p></div></div></section>
+  <section class="band"><div class="wrap cols3">
+  <div class="panel"><h3><span class="tag">الخطوة ١</span>الاختبار القبلي</h3>${pr==null?'<p>اختبار قصير (٨ أسئلة أو أكثر) لنعرف ما تعرفينه قبل الدروس.</p>':`<div class="score">${ar(pr)}٪</div>`}<a class="btn" href="#pre-${n}">${pr==null?'ابدئي الاختبار القبلي':'أعيدي القبلي'}</a></div>
+  <div class="panel"><h3><span class="tag">الخطوة ٢</span>الدروس</h3><ul class="lis">${c.L.map(l=>`<li><a href="#l-${l.sk}"><span class="ln">${ar(n)}-${ar(l.li+1)}</span><span class="t">${l.t}</span>${dn[l.sk]?STARS(dn[l.sk]):`<span class="pg">ص ${ar(l.p)}</span>`}</a></li>`).join('')}</ul></div>
+  <div class="panel"><h3><span class="tag">الخطوة ٣</span>الاختبار البعدي</h3>${po==null?'<p>بعد إنهاء الدروس، أدّي الاختبار البعدي لتري تقدّمك.</p>':`<div class="score">${ar(po)}٪</div>`}<a class="btn sky" href="#post-${n}">${po==null?'ابدئي الاختبار البعدي':'أعيدي البعدي'}</a>${pr!=null||po!=null?`<hr style="border:0;border-top:2px solid var(--line);margin:16px 0">${cmpBars(pr,po)}<p class="note">${chFb(pr,po)}</p><a href="#res-${n}">التحليل والتغذية الراجعة</a>`:''}</div>
+  </div></section>`}
+function lesson(ci,li){const c=CH[ci],l=c.L[li],n=ci+1,ex=GEN(l,7000+ci*100+li),nxt=c.L[li+1],prv=c.L[li-1],s=me();
+  app.innerHTML=`<section class="chban" style="--c:${c.c}"><div class="wrap"><span class="num">${ar(n)}-${ar(li+1)}</span><div><div class="crumb"><a href="#home">الرئيسية</a> ‹ <a href="#ch-${n}">${c.t}</a></div><h1>${l.t}</h1><p>الكتاب: صفحة ${ar(l.p)}</p></div></div></section>
+  <section class="band"><div class="wrap"><div class="lgrid">
+   <div class="panel idea"><h3>فكرة الدرس</h3><p style="font-size:20px;margin-top:0">${l.i}</p><h3>المفردات</h3><div class="voc">${l.v.map(x=>`<span>${x}</span>`).join('')}</div></div>
+   <div class="panel"><h3>كيف أفكّر؟ <button class="spk" style="width:44px;height:44px;margin-inline-start:auto" data-say="${esc(l.i+' '+l.s.join(' '))}" aria-label="استمعي إلى الشرح">${SPK}</button></h3><ol class="st">${l.s.map(x=>`<li>${x}</li>`).join('')}</ol><p class="panel tip" style="margin:12px 0 0;padding:12px"><b>تذكّري:</b> ${l.tp}</p></div>
+  </div>
+  <h2 style="margin-top:30px">مثال محلول</h2><div class="qwrap">${card(ex,true)}</div>
+  ${l.w?`<h2 style="margin-top:30px">أكتب العدد</h2><div class="panel pad"><canvas id="pc" aria-label="لوحة كتابة العدد"></canvas><div><p style="margin-top:0">اختاري العدد، ثم اكتبيه بإصبعك فوق الخط الفاتح.</p><div class="padbar">${l.w.map((x,i)=>`<button class="chip${i?'':' on3'}" data-pn="${x}">${ar(x)}</button>`).join('')}<button class="chip txt" data-pclear>امسحي</button></div></div></div>`:''}
+  <h2 style="margin-top:30px">أتدرّب</h2><div class="qwrap" id="prac"><div class="panel" style="text-align:center"><p>${s?'أربعة أسئلة، وفي كل مرة أسئلة جديدة. اجمعي النجوم!':'ادخلي باسمك أولًا ليُحفظ تقدّمك، أو تدرّبي دون حفظ.'}</p><button class="btn" id="go">ابدئي التدريب</button></div></div>
+  <div class="btns" style="justify-content:space-between;margin-top:26px">${prv?`<a class="btn ghost" href="#l-${prv.sk}">→ الدرس السابق</a>`:`<a class="btn ghost" href="#ch-${n}">→ صفحة الفصل</a>`}${nxt?`<a class="btn ghost" href="#l-${nxt.sk}">الدرس التالي ←</a>`:`<a class="btn sky" href="#post-${n}">الاختبار البعدي ←</a>`}</div>
+  </div></section>`;
+  if(l.w)setupPad(l.w);
+  const start=()=>{const p=$('#prac'),base=Date.now()%100000;quiz(p,[0,1,2,3].map(i=>GEN(l,base+i*911)),'practice',res=>{const k=res.reduce((a,x)=>a+x.ok,0),st=k===4?3:k===3?2:1;
+    if(s){const d=S.done[s.id]=S.done[s.id]||{};d[l.sk]=Math.max(d[l.sk]||0,st);save();cPush('stars/'+s.id,{d:{...d}});sheetPractice(s,l,k,st)}
+    p.innerHTML=`<div class="panel result pop"><h2>${k===4?'رائعة! كل إجاباتك صحيحة':k>=2?'أحسنتِ! تقدّم جميل':'لا بأس، التدريب يصنع البطلات'}</h2><div style="transform:scale(1.8);margin:18px 0">${STARS(st)}</div><p>أجبتِ ${ar(k)} من ${ar(4)} إجابات صحيحة.</p><div class="btns" style="justify-content:center"><button class="btn ghost" id="again">تدرّبي مرة أخرى</button>${nxt?`<a class="btn" href="#l-${nxt.sk}">الدرس التالي</a>`:`<a class="btn" href="#post-${n}">الاختبار البعدي</a>`}</div></div>`;
+    $('#again').onclick=start;});};
+  $('#go').onclick=start;
+}
+function setupPad(w){const cv=$('#pc'),dpr=window.devicePixelRatio||1,W=cv.clientWidth||260;cv.width=W*dpr;cv.height=W*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);let cur=w[0],down=false;
+  const guide=()=>{x.clearRect(0,0,W,W);x.fillStyle='#fff';x.fillRect(0,0,W,W);x.fillStyle='rgba(21,144,216,.2)';x.textAlign='center';x.textBaseline='middle';x.font=`800 ${cur>=10?W*.55:W*.8}px "Baloo Bhaijaan 2", Tajawal, sans-serif`;x.fillText(ar(cur),W/2,W*.56);x.lineWidth=W/18;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#e8343a'};
+  guide();if(document.fonts)document.fonts.ready.then(guide);
+  const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*W/b.height]};
+  cv.onpointerdown=e=>{down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)};
+  cv.onpointermove=e=>{if(!down)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{down=false};
+  document.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{cur=+b.dataset.pn;document.querySelectorAll('[data-pn]').forEach(y=>y.classList.toggle('on3',y===b));guide();say('العدد '+ar(cur))});
+  $('[data-pclear]').onclick=guide;}
+function test(ci,ty){const s=me(),n=ci+1,c=CH[ci];if(!s){S.next=location.hash;location.hash='#login';return}
+  const qs=mkTest(ci,ty),pre=ty==='pre';
+  app.innerHTML=`<section class="chban" style="--c:${c.c}"><div class="wrap"><span class="num">${ar(n)}</span><div><div class="crumb"><a href="#ch-${n}">${c.t}</a></div><h1>الاختبار ${pre?'القبلي':'البعدي'}</h1><p>${esc(s.name)} · ${ar(qs.length)} أسئلة</p></div></div></section><section class="band"><div class="wrap qwrap" id="tq"><div class="panel" style="text-align:center"><h2>${pre?'لنعرف ما تعرفينه قبل الدروس':'لنقِس تقدّمك بعد الدروس'}</h2><p>${pre?'لا بأس إن لم تعرفي بعض الإجابات؛ هذا الاختبار يساعدنا على معرفة ما ستتعلّمينه.':'اقرئي كل سؤال جيدًا، ويمكنك الضغط على زر الصوت لسماعه.'}</p><button class="btn" id="st">ابدئي</button></div></div></section>`;
+  $('#st').onclick=()=>quiz($('#tq'),qs,'test',res=>{const at={sid:s.id,ch:n,ty,d:Date.now(),r:res};S.at.push(at);save();cPush('attempts/'+aid(at),at);sheetTest(at);location.hash='#res-'+n});}
+function result(ci){const s=me(),n=ci+1,c=CH[ci];if(!s){location.hash='#login';return}
+  const A=S.at.filter(a=>a.sid===s.id&&a.ch===n).sort((x,y)=>y.d-x.d)[0];
+  if(!A){location.hash='#ch-'+n;return}
+  const p=pct(A),pr=pct(latest(s.id,n,'pre')),po=pct(latest(s.id,n,'post')),m=skMap(A),k=A.r.reduce((a,x)=>a+x.ok,0);
+  app.innerHTML=`<section class="chban" style="--c:${c.c}"><div class="wrap"><span class="num">${ar(n)}</span><div><div class="crumb"><a href="#ch-${n}">${c.t}</a></div><h1>نتيجة الاختبار ${A.ty==='pre'?'القبلي':'البعدي'}</h1><p>${esc(s.name)}</p></div></div></section>
+  <section class="band"><div class="wrap lgrid"><div class="panel result pop"><div class="ring" style="--p:${p};--c:${p>=80?'var(--ok)':p>=50?'var(--mid)':'var(--bad)'}"><b>${ar(p)}٪</b></div><p style="font-size:20px">أجبتِ ${ar(k)} من ${ar(A.r.length)} إجابات صحيحة.</p>${cmpBars(pr,po)}<p>${chFb(pr,po)}</p><div class="btns" style="justify-content:center">${A.ty==='pre'?`<a class="btn" href="#l-${n}-1">ابدئي الدروس</a>`:`<a class="btn" href="#report">تقريري الكامل</a>`}<a class="btn ghost" href="#ch-${n}">صفحة الفصل</a></div></div>
+  <div class="panel"><h3>تحليل المهارات والتغذية الراجعة</h3><ul class="fbl">${Object.keys(m).map(sk=>skillFb(sk,Math.round(100*m[sk].c/m[sk].t))).join('')}</ul></div></div></section>`}
+function reportHTML(sid){const s=S.st.find(x=>x.id===sid);let any=false;
+  const cards=CH.map((c,i)=>{const n=i+1,a1=latest(sid,n,'pre'),a2=latest(sid,n,'post');if(!a1&&!a2)return '';any=true;const pr=pct(a1),po=pct(a2),m=skMap(a2||a1);
+    return `<div class="panel" style="--c:${c.c}"><div class="chh"><span class="num">${ar(n)}</span><h3 style="margin:0">${c.t}</h3></div>${cmpBars(pr,po)}<p>${chFb(pr,po)}</p><p class="note">المهارات حسب آخر ${a2?'اختبار بعدي':'اختبار قبلي'}:</p><ul class="fbl">${Object.keys(m).map(sk=>skillFb(sk,Math.round(100*m[sk].c/m[sk].t))).join('')}</ul></div>`}).join('');
+  const dn=Object.keys(S.done[sid]||{}).length,tot=CH.reduce((a,c)=>a+c.L.length,0);
+  return `<div class="kpis" style="margin-bottom:18px"><div class="kpi"><b>${ar(dn)}/${ar(tot)}</b><span>دروس تدرّبت عليها</span></div><div class="kpi"><b>${ar(Object.values(S.done[sid]||{}).reduce((a,b)=>a+b,0))}</b><span>نجمة مجموعة</span></div><div class="kpi"><b>${ar(S.at.filter(a=>a.sid===sid&&a.ty==='pre').length)}</b><span>اختبارات قبلية</span></div><div class="kpi"><b>${ar(S.at.filter(a=>a.sid===sid&&a.ty==='post').length)}</b><span>اختبارات بعدية</span></div></div>`+(any?`<div class="lgrid">${cards}</div>`:`<div class="panel empty-s">لا توجد نتائج اختبارات بعد لـ ${esc(s?s.name:'')}. ابدئي بالاختبار القبلي لأي فصل.<br><a class="btn" style="margin-top:12px" href="#pre-1">الاختبار القبلي للفصل ١</a></div>`)}
+function report(){const s=me();if(!s){S.next='#report';location.hash='#login';return}
+  app.innerHTML=`<section class="band"><div class="wrap"><h1>تقرير ${esc(s.name)}</h1><p class="sub">${s.cls?'الشعبة: '+esc(s.cls)+' · ':''}مقارنة الاختبار القبلي بالبعدي، ومستوى كل مهارة مع نصيحة ورابط للمراجعة.</p><div class="legend" style="margin-bottom:14px"><span><i style="background:var(--ok)"></i>متقنة (٨٠٪ فأكثر)</span><span><i style="background:var(--mid)"></i>قريبة من الإتقان</span><span><i style="background:var(--bad)"></i>تحتاج دعمًا (أقل من ٥٠٪)</span></div>${reportHTML(s.id)}</div></section>`}
+function login(){app.innerHTML=`<section class="band"><div class="wrap" style="max-width:760px"><h1>من أنتِ؟</h1>${S.st.length?`<p>اختاري اسمك:</p><div class="stl">${S.st.map(s=>`<button class="stb" data-pick="${esc(s.id)}">${esc(s.name)}${s.cls?`<small>${esc(s.cls)}</small>`:''}</button>`).join('')}</div><h2 style="margin-top:28px">طالبة جديدة</h2>`:''}
+  <form id="nf" class="panel"><label for="nn">الاسم</label><input id="nn" required maxlength="40" autocomplete="off" placeholder="مثال: سارة أحمد"><label for="nc">الشعبة (اختياري)</label><input id="nc" maxlength="20" autocomplete="off" placeholder="مثال: ١/أ"><div class="btns" style="padding:14px 0 0"><button class="btn" type="submit">ابدئي</button></div></form></div></section>`;
+  $('#nf').onsubmit=e=>{e.preventDefault();const name=$('#nn').value.trim();if(!name)return;const id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const st={id,name,cls:$('#nc').value.trim()};S.st.push(st);S.cur=id;save();cPush('students/'+id,{name:st.name,cls:st.cls});go()};
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.cur=b.dataset.pick;save();go()});
+  const go=()=>{const nx=S.next;S.next=null;location.hash=nx&&nx!=='#login'?nx:'#home';hdr()};}
+function teacher(){const sts=S.st,avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+  const per=CH.map((c,i)=>{const pre=[],post=[],gain=[];sts.forEach(s=>{const a=pct(latest(s.id,i+1,'pre')),b=pct(latest(s.id,i+1,'post'));if(a!=null)pre.push(a);if(b!=null)post.push(b);if(a!=null&&b!=null)gain.push(b-a)});return{pre:avg(pre),post:avg(post),gain:avg(gain),np:pre.length,nq:post.length}});
+  const allPre=[],allPost=[],allGain=[];sts.forEach(s=>CH.forEach((c,i)=>{const a=pct(latest(s.id,i+1,'pre')),b=pct(latest(s.id,i+1,'post'));if(a!=null)allPre.push(a);if(b!=null)allPost.push(b);if(a!=null&&b!=null)allGain.push(b-a)}));
+  const sk={};sts.forEach(s=>CH.forEach((c,i)=>{const A=latest(s.id,i+1,'post')||latest(s.id,i+1,'pre');const m=skMap(A);for(const k in m){(sk[k]=sk[k]||[]).push(Math.round(100*m[k].c/m[k].t))}}));
+  const weak=Object.keys(sk).map(k=>({k,a:avg(sk[k]),low:sk[k].filter(x=>x<50).length,n:sk[k].length})).sort((x,y)=>x.a-y.a).slice(0,8);
+  const cell=(a,b)=>a==null&&b==null?'<td class="c">—</td>':`<td class="c"><span class="pill ${a==null?'':lvl(a)[0]}">${a==null?'—':ar(a)}</span> ← <span class="pill ${b==null?'':lvl(b)[0]}">${b==null?'—':ar(b)}</span></td>`;
+  app.innerHTML=`<section class="band"><div class="wrap"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h1 style="margin:0">لوحة المعلمة</h1><button class="btn ghost" id="lk" style="margin-inline-start:auto">قفل اللوحة</button></div><p class="sub">تحليل نتائج الطالبات المسجّلات على هذا الجهاز: متوسطات الاختبار القبلي والبعدي، والمهارات التي تحتاج إلى إعادة شرح.</p>
+  <div class="kpis"><div class="kpi"><b>${ar(sts.length)}</b><span>طالبة مسجّلة</span></div><div class="kpi"><b>${allPre.length?ar(avg(allPre))+'٪':'—'}</b><span>متوسط القبلي</span></div><div class="kpi"><b>${allPost.length?ar(avg(allPost))+'٪':'—'}</b><span>متوسط البعدي</span></div><div class="kpi"><b>${allGain.length?(avg(allGain)>0?'+':'')+ar(avg(allGain)):'—'}</b><span>متوسط التحسّن (درجة من ١٠٠)</span></div></div>
+  <div class="lgrid" style="margin-top:18px"><div class="panel"><h3>متوسط الصف لكل فصل</h3><div class="legend"><span><i style="background:#9bd0f3"></i>القبلي</span><span><i style="background:var(--skyd)"></i>البعدي</span></div>${CH.map((c,i)=>`<p style="margin:14px 0 0;font-weight:800">${ar(i+1)}. ${c.t} <span class="note">(${ar(per[i].np)} قبلي، ${ar(per[i].nq)} بعدي)</span></p>${cmpBars(per[i].pre,per[i].post)}`).join('')}</div>
+  <div class="panel"><h3>مهارات تحتاج إلى إعادة شرح</h3>${weak.length?`<ul class="fbl">${weak.map(w=>{const l=LES(w.k),[c,t]=lvl(w.a);return `<li class="${c}"><b>${ar(l.ci+1)}-${ar(l.li+1)} ${esc(l.t)} <span class="pill ${c}">${ar(w.a)}٪</span></b>${ar(w.low)} من ${ar(w.n)} طالبات أقل من ٥٠٪. ${c==='ok'?'المهارة متقنة لدى أغلب الصف.':'مقترح: إعادة شرح الدرس (ص '+ar(l.p)+') بالمحسوسات، ثم تدريب جماعي.'} <a href="#l-${w.k}">فتح الدرس</a></li>`}).join('')}</ul>`:'<p class="empty-s">ستظهر هنا المهارات بعد أن تؤدي الطالبات الاختبارات.</p>'}</div></div>
+  <div class="panel" style="margin-top:18px"><h3>نتائج الطالبات (القبلي ← البعدي)</h3>${sts.length?`<div class="scroll"><table><thead><tr><th>الطالبة</th><th>الشعبة</th>${CH.map((c,i)=>`<th class="c">ف${ar(i+1)}</th>`).join('')}<th>التقرير</th></tr></thead><tbody>${sts.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cls||'—')}</td>${CH.map((c,i)=>cell(pct(latest(s.id,i+1,'pre')),pct(latest(s.id,i+1,'post')))).join('')}<td><button class="btn ghost" style="min-height:40px;padding:4px 12px;font-size:15px" data-rep="${esc(s.id)}">عرض</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty-s">لا توجد طالبات مسجّلات بعد. تسجّل الطالبة اسمها من زر «دخول الطالبة».</p>'}<div id="rep"></div></div>
+  <div class="panel" style="margin-top:18px"><h3>الربط مع Google Sheets</h3><p class="note">${okUrl(sheetUrl())?'<b style="color:var(--ok)">مرتبط</b> — كل اختبار وتدريب يُرسل تلقائيًا إلى جدولك. ':'<b style="color:var(--bad)">غير مرتبط</b> — الصقي رابط تطبيق الويب (ينتهي بـ /exec). '}نتائج تنتظر الإرسال: <b id="obc">${ar((S.ob||[]).length)}</b></p>
+  <label for="su">رابط تطبيق الويب</label><input id="su" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(sheetUrl())}">
+  <div class="btns" style="padding:10px 0 0"><button class="btn" id="ss">حفظ الرابط</button><button class="btn ghost" id="st2">إرسال تجريبي</button></div><p class="note">الرابط المحفوظ هنا لهذا الجهاز فقط. لكل الأجهزة: ضعيه في السطر <code>SHEET_URL</code> أعلى الملف.</p></div>
+  <div class="panel" style="margin-top:18px"><h3>البيانات</h3><p class="note">${C.on?'متصلة بحسابك: نتائج كل الأجهزة التي سجّلتِ فيها الدخول تظهر هنا تلقائيًا وتتحدّث مباشرة.':'غير متصلة بحساب: النتائج محفوظة في متصفح هذا الجهاز فقط. سجّلي الدخول بحسابك في Claude لتجميع النتائج تلقائيًا، أو انسخي «نسخة البيانات» من كل جهاز والصقيها هنا ثم اضغطي «دمج».'}</p>
+  <div class="btns" style="padding:0"><button class="btn sky" id="csv">نسخ النتائج (CSV للإكسل)</button><button class="btn ghost" id="js">نسخ نسخة البيانات</button><button class="btn ghost" id="rs">مسح جميع البيانات</button></div>
+  <label for="imp">لصق نسخة بيانات من جهاز آخر</label><textarea id="imp" rows="3" dir="ltr"></textarea><div class="btns" style="padding:10px 0 0"><button class="btn" id="mg">دمج</button></div><textarea id="out" rows="4" dir="ltr" hidden readonly></textarea></div>
+  </div></section>`;
+  const showRep=(id,scroll)=>{const s=S.st.find(x=>x.id===id);if(!s)return;openRep=id;$('#rep').innerHTML=`<h2 style="margin-top:24px">تقرير ${esc(s.name)}</h2>`+reportHTML(s.id);if(scroll)$('#rep').scrollIntoView({behavior:'smooth'})};document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>showRep(b.dataset.rep,1));if(openRep)showRep(openRep);
+  $('#ss').onclick=()=>{const u=$('#su').value.trim();if(u&&!okUrl(u)){flash('الرابط غير صحيح؛ يجب أن يبدأ بـ script.google.com وينتهي بـ /exec');return}try{u?localStorage.setItem(SKEY,u):localStorage.removeItem(SKEY)}catch(e){}flash(u?'تم حفظ الرابط':'تم حذف الرابط');teacher();flushOb()};
+  $('#st2').onclick=()=>{if(!okUrl(sheetUrl())){flash('احفظي الرابط أولًا');return}sheetSend({kind:'test',id:'test-'+Date.now(),date:stamp(Date.now()),student:'سطر تجريبي',cls:'—',ch:0,chT:'تجربة الربط',ty:'—',score:100,correct:1,total:1,skills:'—',weak:'—'});flash('أُرسل سطر تجريبي؛ افتحي الجدول وتأكدي من ظهوره')};
+  $('#lk').onclick=()=>{unlocked=false;location.hash='#home';flash('تم قفل لوحة المعلمة')};
+  const copy=(t,b)=>{const fb=()=>{const o=$('#out');o.hidden=false;o.value=t;o.select();flash('حدّدي النص وانسخيه')};try{navigator.clipboard.writeText(t).then(()=>flash('تم النسخ'),fb)}catch(e){fb()}};
+  $('#csv').onclick=e=>{const rows=[['الطالبة','الشعبة','الفصل','الاختبار','الدرجة %','التاريخ']];S.at.forEach(a=>{const s=S.st.find(x=>x.id===a.sid)||{};rows.push([s.name||'',s.cls||'',CH[a.ch-1].t,a.ty==='pre'?'قبلي':'بعدي',pct(a),new Date(a.d).toLocaleDateString('ar-SA')])});copy(rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),e.target)};
+  $('#js').onclick=e=>copy(JSON.stringify({st:S.st,at:S.at,done:S.done}),e.target);
+  let armed=0;$('#rs').onclick=e=>{if(Date.now()-armed<4000){S={st:[],cur:null,at:[],done:{}};save();cWipe();hdr();teacher();flash('تم مسح البيانات')}else{armed=Date.now();e.target.textContent='اضغطي مرة أخرى للتأكيد'}};
+  $('#mg').onclick=()=>{try{const d=JSON.parse($('#imp').value);let ns=0,na=0;(d.st||[]).forEach(s=>{if(s&&s.id&&!S.st.some(x=>x.id===s.id)){S.st.push({id:String(s.id),name:String(s.name||'').slice(0,40),cls:String(s.cls||'').slice(0,20)});ns++}});
+    (d.at||[]).forEach(a=>{if(a&&Array.isArray(a.r)&&!S.at.some(x=>x.sid===a.sid&&x.d===a.d&&x.ch===a.ch)){S.at.push({sid:String(a.sid),ch:+a.ch,ty:a.ty==='post'?'post':'pre',d:+a.d,r:a.r.map(x=>({sk:String(x.sk),ok:x.ok?1:0}))});na++}});
+    for(const k in d.done||{}){const t=S.done[k]=S.done[k]||{};for(const j in d.done[k])t[j]=Math.max(t[j]||0,+d.done[k][j]||0)}
+    save();cPushAll();teacher();flash(`تم دمج ${ar(ns)} طالبات و${ar(na)} اختبارات`)}catch(e){flash('النص المُلصق ليس نسخة بيانات صحيحة')}};}
+
+
+
+/* ---------- Google Sheets ---------- */
+const SKEY='riyadiyati-sheet-url';
+const sheetUrl=()=>{try{return localStorage.getItem(SKEY)||SHEET_URL}catch(e){return SHEET_URL}};
+const okUrl=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u);
+let flushing=false;
+async function flushOb(){const u=sheetUrl();if(!okUrl(u)||flushing||!(S.ob&&S.ob.length))return;flushing=true;
+  while(S.ob.length){try{await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(S.ob[0])});S.ob.shift();save()}catch(e){break}}
+  flushing=false;const c=$('#obc');if(c)c.textContent=ar(S.ob.length)}
+function sheetSend(rec){if(!okUrl(sheetUrl()))return;(S.ob=S.ob||[]).push(rec);save();flushOb()}
+const stamp=d=>{const t=new Date(d),z=n=>String(n).padStart(2,'0');return `${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())} ${z(t.getHours())}:${z(t.getMinutes())}`};
+function sheetTest(at){const s=S.st.find(x=>x.id===at.sid)||{},m=skMap(at),k=at.r.reduce((a,x)=>a+x.ok,0),ks=Object.keys(m);
+  sheetSend({kind:'test',id:aid(at),date:stamp(at.d),student:s.name||'',cls:s.cls||'',ch:at.ch,chT:CH[at.ch-1].t,ty:at.ty==='pre'?'قبلي':'بعدي',score:pct(at),correct:k,total:at.r.length,
+    skills:ks.map(sk=>`${sk} ${LES(sk).t}: ${m[sk].c}/${m[sk].t}`).join(' | '),weak:ks.filter(sk=>m[sk].c/m[sk].t<.5).map(sk=>`${sk} ${LES(sk).t}`).join('، ')||'—'})}
+function sheetPractice(s,l,k,st){sheetSend({kind:'practice',id:s.id+'-'+l.sk+'-'+Date.now(),date:stamp(Date.now()),student:s.name,cls:s.cls||'',lesson:l.sk,lessonT:l.t,correct:k,total:4,stars:st})}
+window.addEventListener('online',flushOb);
+/* ---------- cloud sync (teacher's Claude account) ---------- */
+let openRep=null,db=null,qch=Promise.resolve(),rt=null;
+const C={pin:'',on:false,st:{},at:{},dn:{},seen:{}};
+const aid=a=>a.sid+'-'+a.ch+'-'+a.ty+'-'+a.d;
+const cleanAt=a=>a&&Array.isArray(a.r)&&a.sid?{sid:String(a.sid),ch:Math.min(6,Math.max(1,+a.ch||1)),ty:a.ty==='post'?'post':'pre',d:+a.d||0,r:a.r.slice(0,40).map(x=>({sk:String(x.sk),ok:x.ok?1:0})).filter(x=>LES(x.sk))}:null;
+function cPush(path,data){if(!C.on)return;qch=qch.then(()=>db.doc(path).set(data)).catch(e=>{if(e&&e.code==='invalid_argument'){C.on=false;hdr();flash('لا يمكن الحفظ في الحساب من هذا الجهاز؛ النتائج محفوظة هنا فقط')}else if(e&&e.code==='quota_exceeded')flash('امتلأت مساحة الحفظ في الحساب')})}
+function cPushAll(){if(!C.on)return;S.st.forEach(s=>{if(!C.st[s.id])cPush('students/'+s.id,{name:s.name,cls:s.cls||''})});S.at.forEach(a=>{if(!C.at[aid(a)])cPush('attempts/'+aid(a),a)});for(const k in S.done)cPush('stars/'+k,{d:{...(C.dn[k]||{}),...S.done[k]}})}
+function cWipe(){if(!C.on)return;Object.keys(C.st).forEach(k=>qch=qch.then(()=>db.doc('students/'+k).delete()).catch(()=>{}));Object.keys(C.at).forEach(k=>qch=qch.then(()=>db.doc('attempts/'+k).delete()).catch(()=>{}));Object.keys(C.dn).forEach(k=>qch=qch.then(()=>db.doc('stars/'+k).delete()).catch(()=>{}));C.st={};C.at={};C.dn={}}
+function cMerge(){
+  for(const id in C.st){const v=C.st[id],ex=S.st.find(x=>x.id===id);if(!ex)S.st.push({id,name:String(v.name||'').slice(0,40)||'طالبة',cls:String(v.cls||'').slice(0,20)})}
+  const have=new Set(S.at.map(aid));for(const k in C.at){const a=cleanAt(C.at[k]);if(a&&!have.has(aid(a))){S.at.push(a);have.add(aid(a))}}
+  for(const k in C.dn){const t=S.done[k]=S.done[k]||{},d=C.dn[k]||{};for(const j in d)if(LES(j))t[j]=Math.max(t[j]||0,Math.min(3,+d[j]||0))}
+  save();clearTimeout(rt);rt=setTimeout(()=>{const h=location.hash.slice(1)||'home';if(/^(home|report|login|ch-\d)$/.test(h)||(h==='teacher'&&unlocked))route(true);else hdr()},400)}
+function cListen(col,store,map){db.collection(col).onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{if(d.exists)o[d.id]=map(d.data())});C[store]=o;
+  if(!snap.metadata.fromCache&&!C.seen[col]){C.seen[col]=1;if(C.seen.students&&C.seen.attempts&&C.seen.stars){cMerge();cPushAll()}}cMerge()},e=>{if(e&&(e.code==='revoked'||e.code==='not_granted')){C.on=false;hdr()}})}
+(async()=>{try{if(!window.claude||!claude.use)return;db=await claude.use('db');if(!db)return;const u=await claude.use('user');const ok=u?await u.can('data.write'):null;if(ok===false)return;
+  C.on=true;hdr();try{db.doc('settings/pin').onSnapshot(d=>{const v=d.exists&&d.data();C.pin=v&&typeof v.h==='string'?v.h:'';if(!C.pin){try{const l=localStorage.getItem(PKEY);if(l){C.pin=l;cPush('settings/pin',{h:l})}}catch(_){}}},()=>{})}catch(_){}cListen('students','st',x=>x);cListen('attempts','at',x=>x);cListen('stars','dn',x=>x&&x.d||{});}catch(e){C.on=false}})();
+
+/* ---------- teacher lock ---------- */
+const PKEY='riyadiyati-teacher-pin';let unlocked=false,tries=0,waitTill=0;
+async function hashPin(p){const t='riyadiyati|'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h.toString(16)}}
+const pinHash=()=>{if(typeof C!=='undefined'&&C.pin)return C.pin;try{return localStorage.getItem(PKEY)||''}catch(e){return ''}};
+function teacherGate(){if(unlocked){teacher();return}const has=!!pinHash();
+  app.innerHTML=`<section class="band"><div class="wrap" style="max-width:520px"><div class="panel" style="text-align:center"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="#1590d8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#1590d8" stroke-width="2.4" fill="none"/><circle cx="12" cy="15.5" r="1.8" fill="#fff"/></svg>
+  <h1 style="font-size:34px">لوحة المعلمة</h1><p>${has?'أدخلي الرقم السري للمعلمة.':'أول مرة: أنشئي رقمًا سريًّا خاصًّا بكِ (٤ إلى ٨ أرقام). لا تُفتح اللوحة بعده إلا به.'}</p>
+  <form id="pf"><label for="p1">الرقم السري</label><input id="p1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr" required>${has?'':'<label for="p2">أعيدي كتابة الرقم السري</label><input id="p2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr" required>'}
+  <p id="pe" class="note" style="color:var(--bad);min-height:1.6em"></p><button class="btn" type="submit">${has?'فتح اللوحة':'حفظ الرقم وفتح اللوحة'}</button></form>
+  <p class="note" style="margin-top:16px">${has?'هذه الصفحة خاصة بالمعلمة. الطالبات يرجعن إلى <a href="#home">الرئيسية</a>.':'احفظي الرقم في مكان آمن؛ لن يظهر مرة أخرى.'}</p></div></div></section>`;
+  $('#p1').focus();
+  $('#pf').onsubmit=async e=>{e.preventDefault();const pe=$('#pe'),v=$('#p1').value.trim();
+    if(Date.now()<waitTill){pe.textContent='محاولات كثيرة؛ انتظري قليلًا ثم حاولي.';return}
+    if(!/^\d{4,8}$/.test(v)){pe.textContent='الرقم السري من ٤ إلى ٨ أرقام.';return}
+    if(!has){if(v!==$('#p2').value.trim()){pe.textContent='الرقمان غير متطابقين.';return}const h=await hashPin(v);try{localStorage.setItem(PKEY,h)}catch(_){}if(typeof cPush==='function'&&C.on){C.pin=h;cPush('settings/pin',{h})}unlocked=true;teacher();flash('تم حفظ الرقم السري');return}
+    if(await hashPin(v)===pinHash()){unlocked=true;tries=0;teacher()}else{tries++;$('#p1').value='';if(tries>=5){waitTill=Date.now()+30000;tries=0;pe.textContent='محاولات كثيرة؛ انتظري ٣٠ ثانية.'}else pe.textContent='الرقم السري غير صحيح.'}};}
+/* ---------- router ---------- */
+function hdr(){const s=me(),cs=$('#cs');cs.hidden=!C.on;cs.className='cs'+(C.on?' on':'');cs.textContent='متصلة بحساب المعلمة';$('#me').textContent=s?s.name+' · تبديل':'دخول الطالبة';const h=location.hash.slice(1)||'home';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on2',a.getAttribute('href')==='#'+h))}
+function route(keep){const h=location.hash.slice(1)||'home';let m;if(h!=='teacher')unlocked=false;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  if((m=h.match(/^ch-([1-6])$/)))chapter(m[1]-1);
+  else if((m=h.match(/^l-([1-6])-(\d)$/))&&CH[m[1]-1].L[m[2]-1])lesson(m[1]-1,m[2]-1);
+  else if((m=h.match(/^(pre|post)-([1-6])$/)))test(m[2]-1,m[1]);
+  else if((m=h.match(/^res-([1-6])$/)))result(m[1]-1);
+  else if(h==='report')report();else if(h==='teacher'){location.replace('#home');return}else if(h==='login')login();else home();
+  hdr();if(!keep)window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){say(b.dataset.say);return}if(e.target.closest('#me'))location.hash='#login'});
+window.addEventListener('hashchange',()=>route());
+route();
+flushOb();
+})();
+</script>
+</body>
+</html>
